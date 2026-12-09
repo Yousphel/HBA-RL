@@ -1,6 +1,15 @@
 """
 Business-Aware Hierarchical RL Agent — Per-Node PPO
 =====================================================
+Repair step 1 (December 2026):
+  * The subgoal is the one-hot code of the SAMPLED strategic actions (priority, resource, SLA),
+    3 x 4 = 12 dims, so the strategic heads now change what the micro-controllers see.
+    At evaluation the macro takes the argmax, so the one-hot follows the argmax.
+  * alloc_output=False (default, allocation Option A): each micro-controller outputs only the
+    workload choice (1 dim). The environment runs every job at full allocation (FIX6).
+    alloc_output=True restores the 2-dim output of release v1.2-submission.
+  * random_routing=True: positive-control arm; the routing decision is uniform at random.
+
 Revision 1 additions (supervisor feedback):
   * deterministic=True on both select_* methods: macro takes the argmax of each head,
     micro takes sigmoid(mean). Used for ALL evaluation (D8).
@@ -14,7 +23,7 @@ Evolved from Stable v3. Changes vs v3:
   Architecture (matches BA-HRL diagram exactly):
     1. HighLevelPolicy gains routing_head  → macro routes job to specific node
     2. Single LowLevelPolicy → nn.ModuleList of 5 LocalResourceAllocators
-    3. high_action['tensor'] (3-int) → 12-dim softmax subgoal for richer micro conditioning
+    3. 12-dim subgoal = one-hot codes of the sampled priority, resource and SLA actions
     4. NodeBuffer per node — each micro policy learns from its own experience
 
   Stability:
@@ -78,8 +87,8 @@ class HighLevelPolicy(nn.Module):
       routing_head  : which NODE to route the job to   (num_nodes options)
       value_head    : critic
 
-    The 3 softmax probability vectors (12-dim total) form the subgoal
-    passed to the micro policy for rich conditioning.
+    The one-hot codes of the three sampled strategic actions (12-dim total) form the
+    subgoal passed to the micro policy.
     """
 
     def __init__(self, state_dim: int, subgoal_dim: int = 4,
@@ -122,11 +131,12 @@ class LocalResourceAllocator(nn.Module):
     """
     Micro policy — Local Resource Allocator for ONE node.
     Input : (state [50-dim] ++ subgoal [12-dim]) → 62-dim
-    Output: [workload_idx ∈ [0,1], alloc ∈ [0,1]]  (2-dim continuous)
+    Output: [workload_idx ∈ [0,1]] (1-dim, allocation Option A)
+            or [workload_idx, alloc] (2-dim, alloc_output=True, release v1.2-submission)
 
     Each node has its own instance — weights are NOT shared.
-    Conditioned on macro subgoal (concatenated softmax probs from
-    priority/resource/sla heads) for goal-directed scheduling.
+    Conditioned on the macro subgoal (one-hot codes of the sampled
+    priority/resource/sla actions) for goal-directed scheduling.
     """
     SUBGOAL_DIM = 12   # 3 heads × 4 probs each
 
@@ -216,12 +226,12 @@ class HierarchicalRLAgent:
     Micro (LocalResourceAllocator × num_nodes — one per node):
       Each node has its own PPO policy.
       Learns workload selection + allocation for its own node only.
-      Conditioned on macro subgoal (12-dim softmax probs).
+      Conditioned on the macro subgoal (12-dim one-hot of the sampled strategic actions).
 
     Action assembly for env.step():
       env_action[0] = micro output[0]          (workload selection)
       env_action[1] = (node_idx + 0.5) / 5     (node — from macro routing)
-      env_action[2] = micro output[1]          (allocation)
+      env_action[2] = micro output[1] if alloc_output else 1.0 (ignored by the env, FIX6)
     """
 
     def __init__(self,
@@ -241,9 +251,15 @@ class HierarchicalRLAgent:
                  normalize_rewards:  bool  = True,
                  total_episodes:     int   = 2000,
                  seed:               int   = 42,
-                 zero_subgoal:       bool  = False):
+                 zero_subgoal:       bool  = False,
+                 alloc_output:       bool  = False,
+                 random_routing:     bool  = False):
 
         self.zero_subgoal = zero_subgoal
+        self.alloc_output = alloc_output
+        self.micro_action_dim = 2 if alloc_output else 1
+        self.random_routing = random_routing
+        self._route_gen = torch.Generator().manual_seed(seed + 7919)   # positive control only
         torch.manual_seed(seed)
         if torch.cuda.is_available():
             torch.cuda.manual_seed(seed)
@@ -277,7 +293,7 @@ class HierarchicalRLAgent:
 
         # ── Micro policies (one per node) ────────────────────────────
         self.micro_policies = nn.ModuleList([
-            LocalResourceAllocator(state_dim) for _ in range(num_nodes)
+            LocalResourceAllocator(state_dim, action_dim=self.micro_action_dim) for _ in range(num_nodes)
         ])
         self.micro_opts = [
             optim.Adam(p.parameters(), lr=low_level_lr, eps=1e-5)
@@ -325,7 +341,7 @@ class HierarchicalRLAgent:
     def select_high_level_action(self, state: np.ndarray, deterministic: bool = False) -> Dict:
         """
         Macro decision: prioritise + route.
-        Returns node_idx (routing) + 12-dim subgoal for micro.
+        Returns node_idx (routing) + 12-dim one-hot subgoal of the sampled strategic actions.
         deterministic=True takes the argmax of every head (evaluation).
         """
         state_t = torch.FloatTensor(state).unsqueeze(0)
@@ -343,15 +359,17 @@ class HierarchicalRLAgent:
         else:
             p_a, r_a, s_a, n_a = (p_dist.sample(), r_dist.sample(),
                                    s_dist.sample(), n_dist.sample())
+        if self.random_routing:                    # positive control: uniform random node
+            n_a = torch.randint(self.num_nodes, (1,), generator=self._route_gen)
 
         log_prob = (p_dist.log_prob(p_a) + r_dist.log_prob(r_a) +
                     s_dist.log_prob(s_a) + n_dist.log_prob(n_a))
 
-        # 12-dim subgoal: concatenated softmax probs from 3 strategic heads
+        # 12-dim subgoal: one-hot codes of the SAMPLED (argmax at evaluation) strategic actions
         subgoal = torch.cat([
-            out['priority'].squeeze(0),
-            out['resource'].squeeze(0),
-            out['sla'].squeeze(0),
+            F.one_hot(p_a.view(-1), 4).float().view(-1),
+            F.one_hot(r_a.view(-1), 4).float().view(-1),
+            F.one_hot(s_a.view(-1), 4).float().view(-1),
         ])  # (12,)
         if self.zero_subgoal:                      # ABL-3: the micro-controllers get no information from g
             subgoal = torch.zeros_like(subgoal)
@@ -376,7 +394,7 @@ class HierarchicalRLAgent:
     def select_low_level_action(self, state: np.ndarray, high_action: Dict, deterministic: bool = False):
         """
         Micro decision for the routed node.
-        Returns 2-dim action [workload_idx, alloc].
+        Returns the micro action: [workload_idx] (Option A) or [workload_idx, alloc].
         Training script assembles final 3-dim env action.
         """
         node_idx  = high_action['node_idx']
@@ -537,9 +555,10 @@ class HierarchicalRLAgent:
             vf_loss  = torch.max(F.mse_loss(new_val, hi_ret),
                                  F.mse_loss(val_clip, hi_ret))
 
-            # Routing weighted 2x so it gets dedicated gradient signal
+            # Routing weighted 2x so it gets dedicated gradient signal (0 in the random-routing control)
+            w_route = 0.0 if self.random_routing else 2.0
             loss = (-torch.min(surr1_s, surr2_s).mean()
-                    - 2.0 * torch.min(surr1_r, surr2_r).mean()
+                    - w_route * torch.min(surr1_r, surr2_r).mean()
                     + self.value_loss_coef * vf_loss
                     - self.entropy_coef * (entropy_strategic + entropy_route))
 
@@ -623,6 +642,10 @@ class HierarchicalRLAgent:
             'init': 'orthogonal (gain sqrt2; heads 0.01; value 1.0 for micro)',
             'initial_log_sd_micro': 0.0, 'log_sd_clamp': '[-3, 1]',
             'zero_subgoal': self.zero_subgoal,
+            'subgoal': 'one-hot of the sampled strategic actions (12 dims)',
+            'micro_action_dim': self.micro_action_dim,
+            'allocation': 'micro output, ignored by env' if self.alloc_output else 'none (Option A: full allocation, FIX6)',
+            'random_routing': self.random_routing,
             'n_parameters': self.n_parameters(),
         }
 
@@ -672,3 +695,10 @@ class HierarchicalRLAgent:
         rc = ck.get('routing_counts')
         if rc:
             self.routing_counts = np.array(rc)
+
+
+def env_action_from(micro, node_idx: int, num_nodes: int) -> np.ndarray:
+    """3-dim env action from the micro output and the routed node. The allocation slot is 1.0
+    when the micro has no allocation output (Option A); the env ignores it either way (FIX6)."""
+    alloc = float(micro[1]) if len(micro) > 1 else 1.0
+    return np.array([float(micro[0]), (node_idx + 0.5) / num_nodes, alloc], dtype=np.float32)

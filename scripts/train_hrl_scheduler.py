@@ -12,11 +12,14 @@ Ablations (ABL-2, ABL-3, ABL-4) - every ablation needs --tag so it cannot overwr
     --zero-subgoal          ABL-3  micro-controllers receive g = 0
     --arrival-prob 0.6      ABL-4  heavier load (also pass the same value to the heuristics and Flat PPO)
     --tag ABL-2_no_shaping
+    --random-routing        positive control (repair step 1): uniform random routing; needs --tag
 
 Other switches
     --legacy-shaping        reproduce the earlier shaping rule (applied on every non-empty-queue step to the
                             latest running job). Default is the rule in Algorithm 1: admitted jobs only.
     --legacy-observation    observe nodes 0-2 only (the earlier state vector)
+    --legacy-alloc-output   micro-controllers keep the allocation output of release v1.2-submission
+                            (default: allocation Option A, workload choice only; the env runs every job at full allocation)
 
 Evaluation protocol (A1, D8): after training the best checkpoint is restored and evaluated by
 evaluation.evaluate(): 100 episodes, seeds 42 + e, deterministic actions, unshaped reward, on the Criteo
@@ -43,7 +46,7 @@ from tqdm import tqdm
 
 from common import parse_with_config, EVAL_SEED_BASE, N_EVAL, dump_json, make_env, routing_shaping, run_metadata
 from evaluation import evaluate, log_path, slug
-from hrl_agent import HierarchicalRLAgent
+from hrl_agent import HierarchicalRLAgent, env_action_from
 from seed_utils import get_env_seed, set_global_seed
 
 
@@ -53,7 +56,7 @@ def make_act_fn(agent, deterministic=True):
         high = agent.select_high_level_action(state, deterministic=deterministic)
         node = high['node_idx']
         micro, _, _, _ = agent.select_low_level_action(state, high, deterministic=deterministic)
-        env_action = np.array([micro[0], (node + 0.5) / env.num_nodes, micro[1]], dtype=np.float32)
+        env_action = env_action_from(micro, node, env.num_nodes)
         return env_action, node
     return act
 
@@ -91,7 +94,7 @@ class TrainingManager:
                 high = self.agent.select_high_level_action(state)
                 micro, raw, log_prob, value = self.agent.select_low_level_action(state, high)
                 node = high['node_idx']
-                env_action = np.array([micro[0], (node + 0.5) / self.env.num_nodes, micro[1]], dtype=np.float32)
+                env_action = env_action_from(micro, node, self.env.num_nodes)
 
                 next_state, reward, terminated, truncated, info = self.env.step(env_action)
                 done = terminated or truncated
@@ -199,6 +202,8 @@ def main():
     parser.add_argument('--tag', type=str, default='', help='Ablation tag (required with ablation flags)')
     parser.add_argument('--no-shaping', action='store_true', help='ABL-2')
     parser.add_argument('--zero-subgoal', action='store_true', help='ABL-3')
+    parser.add_argument('--random-routing', action='store_true', help='positive control: uniform random routing')
+    parser.add_argument('--legacy-alloc-output', action='store_true', help='allocation output of release v1.2-submission')
     parser.add_argument('--arrival-prob', type=float, default=0.3, help='ABL-4')
     parser.add_argument('--legacy-shaping', action='store_true')
     parser.add_argument('--legacy-observation', action='store_true')
@@ -206,7 +211,7 @@ def main():
     parser.add_argument('--eval-only', action='store_true', help='Skip training; load checkpoint_best.pt and evaluate')
     args = parse_with_config(parser)
 
-    ablation = args.no_shaping or args.zero_subgoal or args.arrival_prob != 0.3
+    ablation = args.no_shaping or args.zero_subgoal or args.random_routing or args.arrival_prob != 0.3
     if ablation and not args.tag:
         parser.error('ablation flags need --tag so that results do not overwrite the main runs')
     observe_all = not args.legacy_observation
@@ -224,7 +229,8 @@ def main():
         state_dim=50, num_nodes=5, high_level_lr=3e-4, low_level_lr=3e-4, gamma=0.99, gae_lambda=0.95,
         eps_clip=0.1, k_epochs=4, entropy_coef=0.05, entropy_coef_min=0.001, value_loss_coef=0.5,
         max_grad_norm=0.5, target_kl=0.05, normalize_rewards=True, total_episodes=args.episodes,
-        seed=args.seed, zero_subgoal=args.zero_subgoal)
+        seed=args.seed, zero_subgoal=args.zero_subgoal, alloc_output=args.legacy_alloc_output,
+        random_routing=args.random_routing)
 
     config = {'method': method, 'dataset': dataset, 'seed': args.seed, 'episodes_cap': args.episodes,
               'patience_episodes': 600, 'patience_check_every': 50, 'patience_min_improvement': 0.1,

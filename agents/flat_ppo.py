@@ -68,26 +68,32 @@ class FlatPolicy(nn.Module):
     Single-level policy network.
     Input:  state (50-dim)
 
+    Allocation Option A (repair step 1, default alloc_output=False): no allocation output.
+    The env action's third slot is fixed at 1.0 (the env ignores it, FIX6).
+
     categorical_node=False (default, original ablation):
-        3 continuous outputs [workload, node, allocation] squashed by a sigmoid;
+        continuous outputs [workload, node] (+ allocation if alloc_output) squashed by a sigmoid;
         the node index is int(a1 * num_nodes).
     categorical_node=True (ABL-1 / --matched):
-        2 continuous outputs [workload, allocation] + a 5-way CATEGORICAL node head,
+        continuous output [workload] (+ allocation if alloc_output) + a 5-way CATEGORICAL node head,
         as the supervisor's ABL-1 specification requires. The stored "raw" action is the
-        3-vector [raw_workload, raw_allocation, node_index].
+        Gaussian part followed by the node index (node index = last element).
     """
 
     def __init__(self, state_dim: int = 50, action_dim: int = 3, hidden_dim: int = 256,
-                 categorical_node: bool = False, num_nodes: int = 5):
+                 categorical_node: bool = False, num_nodes: int = 5, alloc_output: bool = False):
         super().__init__()
         self.categorical_node = categorical_node
+        self.alloc_output = alloc_output
         self.num_nodes = num_nodes
         self.net = nn.Sequential(
             nn.Linear(state_dim, hidden_dim),   nn.LayerNorm(hidden_dim), nn.ReLU(),
             nn.Linear(hidden_dim, hidden_dim),   nn.LayerNorm(hidden_dim), nn.ReLU(),
             nn.Linear(hidden_dim, hidden_dim // 2), nn.ReLU(),
         )
-        gauss_dim = 2 if categorical_node else action_dim
+        # workload (+ node if continuous) (+ allocation if alloc_output)
+        gauss_dim = 1 + (0 if categorical_node else 1) + (1 if alloc_output else 0)
+        self.gauss_dim = gauss_dim
         self.action_mean = nn.Linear(hidden_dim // 2, gauss_dim)
         self.log_std     = nn.Parameter(torch.zeros(gauss_dim))
         self.value_head  = nn.Linear(hidden_dim // 2, 1)
@@ -117,13 +123,17 @@ class FlatPolicy(nn.Module):
         dist = torch.distributions.Normal(mean, std)
         raw_g = mean if deterministic else dist.sample()
         log_prob = dist.log_prob(raw_g).sum(-1, keepdim=True)
+        a = torch.sigmoid(raw_g)
+        ones = torch.ones_like(a[:, 0])
         if not self.categorical_node:
-            return torch.sigmoid(raw_g), raw_g, log_prob, value
+            alloc = a[:, 2] if self.alloc_output else ones
+            env_action = torch.stack([a[:, 0], a[:, 1], alloc], dim=-1)
+            return env_action, raw_g, log_prob, value
         cat = torch.distributions.Categorical(logits=logits)
         node = logits.argmax(-1) if deterministic else cat.sample()
         log_prob = log_prob + cat.log_prob(node).unsqueeze(-1)
-        a = torch.sigmoid(raw_g)
-        env_action = torch.stack([a[:, 0], (node.float() + 0.5) / self.num_nodes, a[:, 1]], dim=-1)
+        alloc = a[:, 1] if self.alloc_output else ones
+        env_action = torch.stack([a[:, 0], (node.float() + 0.5) / self.num_nodes, alloc], dim=-1)
         raw = torch.cat([raw_g, node.float().unsqueeze(-1)], dim=-1)
         return env_action, raw, log_prob, value
 
@@ -134,8 +144,8 @@ class FlatPolicy(nn.Module):
             return dist.log_prob(raw).sum(-1, keepdim=True), dist.entropy().sum(-1, keepdim=True), value
         dist = torch.distributions.Normal(mean, std)
         cat  = torch.distributions.Categorical(logits=logits)
-        node = raw[:, 2].long()
-        log_prob = dist.log_prob(raw[:, :2]).sum(-1, keepdim=True) + cat.log_prob(node).unsqueeze(-1)
+        node = raw[:, -1].long()
+        log_prob = dist.log_prob(raw[:, :-1]).sum(-1, keepdim=True) + cat.log_prob(node).unsqueeze(-1)
         entropy  = dist.entropy().sum(-1, keepdim=True) + cat.entropy().unsqueeze(-1)
         return log_prob, entropy, value
 
@@ -165,9 +175,10 @@ class FlatPPOAgent:
                  normalize_rewards: bool  = True,
                  total_episodes:    int   = 2000,
                  seed:              int   = 42,
-                 hidden_dim:        int   = 256,     # MATCHED: 416 -> ~283,900 params (HBA-RL ~282,800)
+                 hidden_dim:        int   = 256,     # MATCHED: 416 -> 284,552 params (HBA-RL 282,465), Option A
                  smoothed_best:     bool  = False,   # MATCHED: True -> 10-update smoothed checkpoint, as HBA-RL
-                 categorical_node:  bool  = False):  # MATCHED (ABL-1): categorical node head
+                 categorical_node:  bool  = False,   # MATCHED (ABL-1): categorical node head
+                 alloc_output:      bool  = False):  # True: allocation output of release v1.2-submission
 
         # Seed torch identically to HBA-RL
         torch.manual_seed(seed)
@@ -194,7 +205,9 @@ class FlatPPOAgent:
 
         # Single flat policy
         self.categorical_node = categorical_node
-        self.policy = FlatPolicy(state_dim, hidden_dim=hidden_dim, categorical_node=categorical_node)
+        self.alloc_output = alloc_output
+        self.policy = FlatPolicy(state_dim, hidden_dim=hidden_dim, categorical_node=categorical_node,
+                                 alloc_output=alloc_output)
         self.smoothed_best  = smoothed_best
         self._reward_window = []
 
@@ -251,6 +264,8 @@ class FlatPPOAgent:
             'log_sd_clamp': '[-3, 1]', 'hidden_dim': self.policy.net[0].out_features,
             'node_output': 'categorical head (5 logits)' if self.categorical_node
                            else 'continuous: node = int(a1 * 5)',
+            'gaussian_outputs': self.policy.gauss_dim,
+            'allocation': 'output, ignored by env' if self.alloc_output else 'none (Option A: full allocation, FIX6)',
             'checkpoint_rule': ('mean of the last 10 update rewards' if self.smoothed_best
                                 else 'reward of ONE episode (the last of each 10) - noisy'),
             'n_parameters': self.n_parameters(),

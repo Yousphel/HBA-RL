@@ -27,7 +27,7 @@ Both: PPO with GAE, clip 0.1, 4 epochs, lr 3e-4 cosine, entropy 0.05 -> 0.001, u
 Evaluation (A1, D8): identical to every other method - evaluation.evaluate(), 100 episodes, seeds 42 + e,
 deterministic actions (mean / argmax), unshaped reward, Criteo EVALUATION split.
 
-Extra switches: --tag, --arrival-prob (ABL-4), --legacy-shaping, --legacy-observation, --output.
+Extra switches: --tag, --arrival-prob (ABL-4), --legacy-shaping, --legacy-observation, --legacy-alloc-output, --output.
 """
 
 import os as _os
@@ -190,6 +190,7 @@ def main():
     parser.add_argument('--arrival-prob', type=float, default=0.3, help='ABL-4')
     parser.add_argument('--legacy-shaping', action='store_true')
     parser.add_argument('--legacy-observation', action='store_true')
+    parser.add_argument('--legacy-alloc-output', action='store_true', help='allocation output of release v1.2-submission')
     parser.add_argument('--force', action='store_true', help='retrain even if this run already finished (default: skip it)')
     parser.add_argument('--eval-only', action='store_true')
     args = parse_with_config(parser)
@@ -212,7 +213,7 @@ def main():
         entropy_coef_min=0.001, value_loss_coef=0.5, max_grad_norm=0.5,
         target_kl=0.05 if args.matched else 0.01, normalize_rewards=True, total_episodes=args.episodes,
         seed=args.seed, hidden_dim=416 if args.matched else 256, smoothed_best=args.matched,
-        categorical_node=args.matched)
+        categorical_node=args.matched, alloc_output=args.legacy_alloc_output)
 
     config = {'method': method, 'dataset': dataset, 'seed': args.seed, 'matched': args.matched,
               'patience_episodes': 600 if args.matched else 300,
