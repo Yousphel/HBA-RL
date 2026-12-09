@@ -78,7 +78,8 @@ def main():
         if cli.get('arrival_prob', 0.3) != 0.3:
             cmd += ['--arrival-prob', str(cli['arrival_prob'])]
         for flag, key in (('--matched', 'matched'), ('--no-shaping', 'no_shaping'), ('--zero-subgoal', 'zero_subgoal'),
-                          ('--legacy-shaping', 'legacy_shaping'), ('--legacy-observation', 'legacy_observation')):
+                          ('--legacy-shaping', 'legacy_shaping'), ('--legacy-observation', 'legacy_observation'),
+                          ('--random-routing', 'random_routing'), ('--legacy-alloc-output', 'legacy_alloc_output')):
             if cli.get(key):
                 cmd.append(flag)
         run(cmd, log)

@@ -31,3 +31,10 @@
 - Added matched Flat PPO at arrival probability 0.6 and 0.9 (Part 3 log: docs/reproduction_log_part3_abl4.txt).
 - Fixed table_vs_heuristics so a method is paired with heuristics at the same load; added R3c (matched vs heuristics).
 - Result: matched Flat PPO >= HBA-RL under load on Criteo (+4.0%, +2.2%), no difference on synthetic.
+
+## Repair step 1 (branch repair-step1)
+- Subgoal: one-hot code of the sampled (argmax at evaluation) priority, resource and SLA actions; the strategic heads now change the micro actions. `tests/test_wiring.py`.
+- Allocation Option A: no allocation output in any agent; every job runs at full allocation. `--legacy-alloc-output` rebuilds the v1.2-submission networks.
+- Positive control: `--random-routing --tag random_routing` (uniform random node, no routing loss).
+- `scripts/eval_all.py` passes `--random-routing` and `--legacy-alloc-output` on re-evaluation.
+- `scripts/run_step1.py`: parallel training runner for the 5-node rerun. `scripts/step1_readout.py`: the pre-committed reading (form sections B and C), committed before any rerun result.
