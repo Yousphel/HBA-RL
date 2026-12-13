@@ -60,3 +60,19 @@ drawn mean         : 274.58  (1,000,000 draws, seed 0)
 training-split mean: 274.82
 gap                : -0.09%  (against 275: -0.15%)
 PASS (gap 2% or less): 101 quantiles kept
+
+== 6. Criteo release clean-up (13 Dec 2026) ==
+Git history: no raw Criteo file was ever committed (git log --all -- '*train.txt' 'data/criteo*' shows only
+the checksum files data/criteo_extract.json and data/criteo_extract.sha256).
+Release archives checked file by file before removal:
+  v1.2-submission   run1_synthetic_output.zip  (380 MB)  held HBA-RL/criteo/train.txt (48.6 MB)  -> REMOVED
+  v1.2-submission   run2_criteo_output.zip     (741 MB)  held HBA-RL/criteo/train.txt (48.6 MB)  -> REMOVED
+  v1.2-submission   abl4_ablations_output.zip  (946 MB)  held HBA-RL/criteo/train.txt (48.6 MB)  -> REMOVED
+  v1.1-revision3.1  run1_synthetic_output.zip  (380 MB)  held HBA-RL/criteo/train.txt (48.6 MB)  -> REMOVED
+  v1.1-revision3.1  run2_criteo_output.zip     (741 MB)  held HBA-RL/criteo/train.txt (48.6 MB)  -> REMOVED
+  v1.1-revision3.1  abl4_ablations_output.zip  (946 MB)  held HBA-RL/criteo/train.txt (48.6 MB)  -> REMOVED
+  v1.2-submission   elevation_outputs.zip      (244 KB)  results/ and businessAware/ only         -> kept
+  v1.0-revision1    results_bundle.1.zip       (41.9 MB) results/ and businessAware/ only; training
+                    logs, no line shaped like a raw Criteo row (0 of 1,446 files)             -> kept
+  v1.1-revision3    source code only
+After removal the six download links return 404.
