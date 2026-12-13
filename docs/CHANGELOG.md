@@ -38,3 +38,9 @@
 - Positive control: `--random-routing --tag random_routing` (uniform random node, no routing loss).
 - `scripts/eval_all.py` passes `--random-routing` and `--legacy-alloc-output` on re-evaluation.
 - `scripts/run_step1.py`: parallel training runner for the 5-node rerun. `scripts/step1_readout.py`: the pre-committed reading (form sections B and C), committed before any rerun result.
+
+## Repair step 2, day 1 (branch repair-step2)
+- Supervisor's Step 2 pack added unchanged (docs/STEP2_PACK.md lists the files): scripts/close_step1.sh, scripts/tost_ci.py, data/make_alibaba_workload.py, env/event_scheduler.py, tests/test_event_env.py, scripts/time_budget.py, scripts/check_numbers.py, scripts/check_submission.py.
+- scripts/export_step1_per_seed.py: Step 1 per-seed profit (outputs/step1_per_seed.csv) for the close-out.
+- scripts/make_v1_quantiles.py: 101-point quantile table of the Criteo value distribution (training split), the released replacement for raw rows (decision D2).
+- scripts/allocation_check.py: reads the allocation option from the built networks; appended to the close-out log because the source check reads a default value.
