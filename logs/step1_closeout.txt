@@ -43,3 +43,20 @@ environment allocation                 : fixed at 1.0 (env/hrl_scheduler_simulat
 wiring test test_allocation_matches_declared_option checks the same (part 1 above).
 Allocation option of this commit: A (allocation output removed from all agents, allocation fixed at 1.0).
 Release v1.2-submission (the desk-rejected paper) had the output but the environment ignored it (NEITHER).
+
+== 4. Code provenance (supervisor check, 13 Dec 2026) ==
+$ git diff --stat ca672cd aec4eec -- agents env scripts/train_hrl_scheduler.py scripts/train_flat_ppo.py
+ env/event_scheduler.py | 254 +++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 254 insertions(+)
+Only file: env/event_scheduler.py, the new Step 2 simulator added from the supervisor's pack.
+Step 1 agent, environment and training files changed after ca672cd: 0
+$ git diff --stat aec4eec 696d760
+ logs/step1_closeout.txt | 45 +++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+
+== 5. V1 tail check ==
+quantiles in table : 101
+drawn mean         : 274.58  (1,000,000 draws, seed 0)
+training-split mean: 274.82
+gap                : -0.09%  (against 275: -0.15%)
+PASS (gap 2% or less): 101 quantiles kept
