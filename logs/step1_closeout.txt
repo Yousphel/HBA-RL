@@ -1,0 +1,45 @@
+== Step 1 close-out ==
+date (UTC): 2026-12-13 11:09:00
+commit    : aec4eecdf4c885e07a5b0080279eea77dd88d0e9
+clean tree: 1 uncommitted files (must be 0)
+
+== 1. Wiring tests ==
+.........                                                                [100%]
+9 passed in 8.08s
+exit code: 0
+
+== 2. Allocation option (read from the code) ==
+143:    def __init__(self, state_dim: int = 50, action_dim: int = 2,
+153:        self.action_mean = nn.Linear(hidden_dim // 2, action_dim)
+154:        self.log_std     = nn.Parameter(torch.zeros(action_dim))
+260:        self.micro_action_dim = 2 if alloc_output else 1
+296:            LocalResourceAllocator(state_dim, action_dim=self.micro_action_dim) for _ in range(num_nodes)
+95:        gauss_dim = 1 + (0 if categorical_node else 1) + (1 if alloc_output else 0)
+96:        self.gauss_dim = gauss_dim
+97:        self.action_mean = nn.Linear(hidden_dim // 2, gauss_dim)
+98:        self.log_std     = nn.Parameter(torch.zeros(gauss_dim))
+267:            'gaussian_outputs': self.policy.gauss_dim,
+291:        resource_alloc = 1.0   # FIX6
+Detected allocation option: NEITHER: allocation output still present but ignored by the environment
+
+== 3. Criteo equivalence (margin 2%) ==
+    mean_a: 6061.1081
+    mean_b: 6064.8298
+  diff_pct: -0.0614
+  ci90_low: -0.6337
+ ci90_high: 0.5109
+    p_tost: 0.0000
+        df: 17.6117
+equivalent: True
+
+== 2b. Allocation option, read from the built networks (scripts/allocation_check.py) ==
+The source check above reads the default action_dim of LocalResourceAllocator (2), not the value
+HBA-RL passes when it builds the micro-controllers (micro_action_dim), so it reports NEITHER here.
+HBA-RL micro-controller outputs        : [1, 1, 1, 1, 1]  (1 = workload choice only, no allocation output)
+matched Flat PPO Gaussian outputs      : 1  (1 = workload choice only)
+original Flat PPO Gaussian outputs     : 2  (workload choice and node)
+allocation sent to the environment     : HBA-RL 1.0, matched Flat PPO 1.0
+environment allocation                 : fixed at 1.0 (env/hrl_scheduler_simulation.py, FIX6)
+wiring test test_allocation_matches_declared_option checks the same (part 1 above).
+Allocation option of this commit: A (allocation output removed from all agents, allocation fixed at 1.0).
+Release v1.2-submission (the desk-rejected paper) had the output but the environment ignored it (NEITHER).
