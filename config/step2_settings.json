@@ -1,0 +1,14 @@
+{
+ "status": "UNCONFIRMED",
+ "note": "Settings the trace does not fix. Each must be confirmed by the supervisor, then status set to CONFIRMED and committed before the step2-frozen tag. Full runs refuse to start while status is UNCONFIRMED.",
+ "empty_gpu_request_is_zero": {"value": true, "source": "trace README: parameter-server task has plan_gpu = 0; in the CSV the cell is empty"},
+ "job_expiry": {"value": true, "source": "Step 1 FIX5: a queued job whose deadline passes pays its full penalty"},
+ "penalty_ratio": {"value": 0.2, "source": "Step 1 synthetic rule (Criteo used 0.1 to 0.4 from feature I3); the trace has no penalties"},
+ "node_cost_per_hour": {"large": 2.5, "small": 0.75, "large_if_gpus_at_least": 4, "source": "mid-points of the Step 1 ranges U(2, 3) and U(0.5, 1); the trace has no prices"},
+ "priority_heuristic": {"value": "value", "options": ["value", "drop"], "source": "the trace has no priority field"},
+ "eval_windows": {"value": 100, "rule": "evenly spaced over the test period, all of them if fewer"},
+ "checkpoint": {"value": null, "options": ["final", "best_smoothed"], "source": "Step 1 used best_smoothed (10-update moving mean of training profit)"},
+ "macro_loss": {"value": null, "options": ["step1", "joint"], "source": "step1 = strategic heads one loss, routing head its own loss weighted x2 (agents/hrl_agent.py)"},
+ "update_every_episodes": {"value": 10, "source": "Step 1 (TrainingManager update_frequency = 10)"},
+ "queue_slots": {"value": 8, "source": "supervisor's Step 2 guide (K = 8)"}
+}

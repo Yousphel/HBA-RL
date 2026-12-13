@@ -37,14 +37,23 @@ def sha256(path):
     return h.hexdigest()
 
 
-def load_jobs(d):
+def load_jobs(d, a_empty_gpu_is_zero=True):
     jobs = pd.read_csv(os.path.join(d, 'pai_job_table.csv'), header=None, names=JOB_COLS)
     tasks = pd.read_csv(os.path.join(d, 'pai_task_table.csv'), header=None, names=TASK_COLS)
     n0 = jobs.job_name.nunique()
     jobs = jobs[jobs.status == 'Terminated'][['job_name', 'start_time']].drop_duplicates('job_name')
     bad = tasks.loc[tasks.status != 'Terminated', 'job_name'].unique()
     tasks = tasks[~tasks.job_name.isin(bad) & tasks.job_name.isin(jobs.job_name)]
-    tasks = tasks.dropna(subset=['plan_cpu', 'plan_mem', 'plan_gpu', 'start_time', 'end_time', 'inst_num'])
+    # An empty plan_gpu is a CPU-only task (the trace README's parameter-server example has plan_gpu = 0;
+    # in the CSV that cell is empty), so it counts as 0 GPUs. A job with any task that has no CPU or memory
+    # request, or no start/end time, is dropped whole, so every kept job carries its complete request.
+    if a_empty_gpu_is_zero:
+        tasks = tasks.assign(plan_gpu=tasks.plan_gpu.fillna(0.0))
+    else:                                               # the pack's original rule
+        tasks = tasks.dropna(subset=['plan_gpu'])
+    bad = tasks.loc[tasks[['plan_cpu', 'plan_mem', 'start_time', 'end_time', 'inst_num']].isna().any(axis=1),
+                    'job_name'].unique()
+    tasks = tasks[~tasks.job_name.isin(bad)]
     tasks = tasks.assign(cpu=tasks.plan_cpu / 100 * tasks.inst_num,
                          gpu=tasks.plan_gpu / 100 * tasks.inst_num,
                          mem=tasks.plan_mem * tasks.inst_num)
@@ -103,11 +112,13 @@ def main():
     ap.add_argument('--slack-low', type=float, required=True, help='copy from the current environment')
     ap.add_argument('--slack-high', type=float, required=True, help='copy from the current environment')
     ap.add_argument('--v3-sigma', type=float, default=1.0)
+    ap.add_argument('--settings', default='config/step2_settings.json')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     rng = np.random.default_rng(a.seed)
 
-    df, n_all = load_jobs(a.trace_dir)
+    s2 = json.load(open(a.settings))
+    df, n_all = load_jobs(a.trace_dir, s2['empty_gpu_request_is_zero']['value'])
     spec = pd.read_csv(os.path.join(a.trace_dir, 'pai_machine_spec.csv'), header=None, names=SPEC_COLS)
     t_min, t_max = df.arrival.min(), df.arrival.max()
     t_split = t_min + a.train_frac * (t_max - t_min)
@@ -125,7 +136,7 @@ def main():
     df['slack'] = rng.uniform(a.slack_low, a.slack_high, len(df))
 
     cfg = {'trace': 'alibaba cluster-trace-gpu-v2020', 'licence': 'CC BY 4.0', 'seed': a.seed,
-           'jobs_in_trace': int(n_all), 'jobs_after_filters': int(len(df)),
+           'empty_gpu_request_is_zero': s2['empty_gpu_request_is_zero']['value'], 'jobs_in_trace': int(n_all), 'jobs_after_filters': int(len(df)),
            'train_period': [float(t_min), float(t_split)], 'test_period': [float(t_split), float(t_max)],
            'value_v2': 'dominant-share hours scaled to V1 mean', 'value_v3': f'lognormal sigma={a.v3_sigma} scaled to V1 mean',
            'clusters': {}}

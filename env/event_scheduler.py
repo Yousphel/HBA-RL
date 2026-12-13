@@ -35,9 +35,11 @@ class Job:
     mem: float          # GB
     value: float
     deadline: float     # absolute seconds
+    penalty: float = 0.0    # SLA penalty (late: pro rata, expired: full); used by alibaba_env.ProfitReward
     start: float = -1.0
     finish: float = -1.0
     node: int = -1
+    expired: bool = False
 
 
 @dataclass
@@ -64,11 +66,14 @@ def default_reward(job, price_per_gpu_hour=1.0, price_per_core_hour=0.05, late_p
 
 
 class EventClusterEnv:
-    def __init__(self, node_caps, queue_slots=8, reward_fn=default_reward, subgoal_dim=12):
+    def __init__(self, node_caps, queue_slots=8, reward_fn=default_reward, subgoal_dim=12, expire_fn=None):
+        """expire_fn: None (default) = queued jobs never expire. Otherwise a queued job whose deadline passes
+        before it starts leaves the queue and expire_fn(job) is added to the reward (Step 1 rule, FIX5)."""
         self.node_caps = np.asarray(node_caps, dtype=float)      # (N, 3)
         self.N = len(self.node_caps)
         self.K = queue_slots
         self.reward_fn = reward_fn
+        self.expire_fn = expire_fn
         self.subgoal_dim = subgoal_dim
         self.ref = np.median(self.node_caps, axis=0)              # for job feature scaling
 
@@ -78,6 +83,7 @@ class EventClusterEnv:
         for j in self.jobs:
             j.start = j.finish = -1.0
             j.node = -1
+            j.expired = False
         self.nodes = [Node(cap=c.copy()) for c in self.node_caps]
         self.t0 = self.jobs[0].arrival
         self.now = self.t0
@@ -89,6 +95,7 @@ class EventClusterEnv:
         self.pick_node = None
         self.acc_reward = 0.0
         self.done_jobs = 0
+        self.expired_jobs = 0
         self.arrived = 0
         self.decisions = 0
         return self._advance()
@@ -122,6 +129,13 @@ class EventClusterEnv:
             if kind == 'arr':
                 self.arrived += 1
                 self.pending_route = x
+            elif kind == 'exp':                          # deadline reached while still queued
+                job = x
+                if job.start < 0 and not job.expired:
+                    self.nodes[job.node].queue.remove(job)
+                    job.expired = True
+                    self.acc_reward += self.expire_fn(job)
+                    self.expired_jobs += 1
             else:                                        # completion
                 job = x
                 node = self.nodes[job.node]
@@ -139,6 +153,8 @@ class EventClusterEnv:
             assert self.route_mask()[action], 'ROUTE action outside mask'
             job.node = int(action)
             self.nodes[action].queue.append(job)
+            if self.expire_fn is not None:
+                self._push(job.deadline, 'exp', job)
             if subgoal is not None:
                 self.nodes[action].subgoal = np.asarray(subgoal, dtype=float)
             self.pending_route = None

@@ -44,3 +44,15 @@
 - scripts/export_step1_per_seed.py: Step 1 per-seed profit (outputs/step1_per_seed.csv) for the close-out.
 - scripts/make_v1_quantiles.py: 101-point quantile table of the Criteo value distribution (training split), the released replacement for raw rows (decision D2).
 - scripts/allocation_check.py: reads the allocation option from the built networks; appended to the close-out log because the source check reads a default value.
+
+## Repair step 2, build 1 (branch repair-step2)
+- env/event_scheduler.py: optional job expiry (expire_fn; off by default, so the supervisor's tests are unchanged) and a penalty field on Job.
+- env/alibaba_env.py: the Step 1 profit formula on the event simulator (revenue on time, pro-rata late penalty capped at the full penalty, full penalty on expiry, node cost per hour x run hours), trace windows and evaluation windows.
+- data/make_alibaba_workload.py: an empty plan_gpu counts as 0 GPUs (trace README); jobs with a task missing CPU or memory are dropped whole. Option in the settings file.
+- data/get_alibaba_trace.sh: downloads the three tables and checks them against the README SHA-256 values.
+- config/step2_settings.json: every setting the trace does not fix, UNCONFIRMED until the supervisor answers; full runs refuse to start until then.
+- config/step2_run_matrix.json: the 230-run matrix (guide 5.1).
+- agents/event_agents.py: HBA-RL, Flat PPO (matched / unmatched), ABL-3, random routing on the two decision points.
+- baselines/event_heuristics.py: the eight heuristics on the two decision points.
+- scripts/train_event.py, scripts/eval_event_heuristics.py, scripts/run_step2.py, scripts/make_timings.py.
+- tests/test_event_profit.py (no torch) and tests/test_event_agents.py (torch, run on Kaggle).

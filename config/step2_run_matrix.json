@@ -1,0 +1,14 @@
+{
+ "source": "Close-out and Step 2 Guide, section 5.1 (13 Dec 2026)",
+ "seeds": [7, 42, 123, 456, 11, 22, 33, 44, 55, 66],
+ "cells": [
+  {"nodes": 5,  "load": 0.7, "value": "v1", "agents": ["hba_rl", "flat_matched", "flat_unmatched", "abl3", "random_routing"]},
+  {"nodes": 20, "load": 0.7, "value": "v1", "agents": ["hba_rl", "flat_matched", "abl3", "random_routing"]},
+  {"nodes": 50, "load": 0.7, "value": "v1", "agents": ["hba_rl", "flat_matched", "abl3", "random_routing"]},
+  {"nodes": 20, "load": 0.5, "value": "v1", "agents": ["hba_rl", "flat_matched", "random_routing"]},
+  {"nodes": 20, "load": 0.9, "value": "v1", "agents": ["hba_rl", "flat_matched", "random_routing"]},
+  {"nodes": 20, "load": 0.7, "value": "v2", "agents": ["hba_rl", "flat_matched"]},
+  {"nodes": 20, "load": 0.7, "value": "v3", "agents": ["hba_rl", "flat_matched"]}
+ ],
+ "heuristics": "all eight in every cell (scripts/eval_event_heuristics.py)"
+}
