@@ -1,0 +1,2288 @@
+{
+ "D": 4600000,
+ "workers": 4,
+ "max_hours": 11.5,
+ "margin": 1.25,
+ "sessions": [
+  {
+   "session": 1,
+   "est_hours": 11.44,
+   "heuristics": true,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 7,
+     "est_hours": 7.51,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 3.93,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 42,
+     "est_hours": 7.51,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 3.93,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 123,
+     "est_hours": 7.51,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 3.93,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 456,
+     "est_hours": 7.51,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 3.93,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 2,
+   "est_hours": 11.44,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 11,
+     "est_hours": 7.51,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 3.93,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 22,
+     "est_hours": 7.51,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 3.93,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 33,
+     "est_hours": 7.51,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 3.93,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 44,
+     "est_hours": 7.51,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 3.93,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 3,
+   "est_hours": 11.44,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 55,
+     "est_hours": 7.51,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 3.93,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 66,
+     "est_hours": 7.51,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 3.93,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 5.68,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 5.68,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 4,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 5.68,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 5.68,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 5,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 5.68,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 5.68,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 6,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 5.68,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 5.68,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 7,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 5.68,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 5.68,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 8,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 5.68,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 5.68,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 9,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 5.68,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 5.68,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 5.68,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 7,
+     "est_hours": 2.84,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 42,
+     "est_hours": 2.84,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 123,
+     "est_hours": 2.84,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 456,
+     "est_hours": 2.84,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 10,
+   "est_hours": 11.36,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 11,
+     "est_hours": 2.84,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 22,
+     "est_hours": 2.84,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 33,
+     "est_hours": 2.84,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 44,
+     "est_hours": 2.84,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 7,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 7,
+     "est_hours": 4.7,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 42,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 42,
+     "est_hours": 4.7,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 123,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 123,
+     "est_hours": 4.7,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 11,
+   "est_hours": 11.25,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 456,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 456,
+     "est_hours": 4.7,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 11,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 11,
+     "est_hours": 4.7,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 22,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 22,
+     "est_hours": 4.7,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 33,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 33,
+     "est_hours": 4.7,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 12,
+   "est_hours": 11.25,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 44,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 44,
+     "est_hours": 4.7,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 55,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 55,
+     "est_hours": 4.7,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 66,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 66,
+     "est_hours": 4.7,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 13,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 14,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 7,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 42,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 123,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 456,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 11,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 22,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 33,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 44,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 15,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 55,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 66,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 16,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 17,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 18,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v2",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 19,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 5.53,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 5.53,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 5.53,
+     "worker": 3
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 5.53,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 20,
+   "est_hours": 11.06,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.7,
+     "value": "v3",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 5.53,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 10.96,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 10.96,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 10.96,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 21,
+   "est_hours": 10.96,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 10.96,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 10.96,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 10.96,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 10.96,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 22,
+   "est_hours": 10.96,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 10.96,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 10.96,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 10.96,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 7,
+     "est_hours": 7.71,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 7,
+     "est_hours": 3.16,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 23,
+   "est_hours": 10.87,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 42,
+     "est_hours": 7.71,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 42,
+     "est_hours": 3.16,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 123,
+     "est_hours": 7.71,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 123,
+     "est_hours": 3.16,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 456,
+     "est_hours": 7.71,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 456,
+     "est_hours": 3.16,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 11,
+     "est_hours": 7.71,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 11,
+     "est_hours": 3.16,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 24,
+   "est_hours": 10.87,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 22,
+     "est_hours": 7.71,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 22,
+     "est_hours": 3.16,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 33,
+     "est_hours": 7.71,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 33,
+     "est_hours": 3.16,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 44,
+     "est_hours": 7.71,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 44,
+     "est_hours": 3.16,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 55,
+     "est_hours": 7.71,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 55,
+     "est_hours": 3.16,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 25,
+   "est_hours": 10.87,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "hba_rl",
+     "seed": 66,
+     "est_hours": 7.71,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_matched",
+     "seed": 66,
+     "est_hours": 3.16,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 7,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 7,
+     "est_hours": 4.19,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 42,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 42,
+     "est_hours": 4.19,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 123,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 123,
+     "est_hours": 4.19,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 26,
+   "est_hours": 10.74,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 456,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 456,
+     "est_hours": 4.19,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 11,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 11,
+     "est_hours": 4.19,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 22,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 22,
+     "est_hours": 4.19,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 33,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 33,
+     "est_hours": 4.19,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 27,
+   "est_hours": 10.74,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 44,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 44,
+     "est_hours": 4.19,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 55,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 55,
+     "est_hours": 4.19,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.5,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 66,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 50,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 66,
+     "est_hours": 4.19,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 7,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 7,
+     "est_hours": 3.89,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 28,
+   "est_hours": 10.44,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 42,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 42,
+     "est_hours": 3.89,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 123,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 123,
+     "est_hours": 3.89,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 456,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 456,
+     "est_hours": 3.89,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 11,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 11,
+     "est_hours": 3.89,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 29,
+   "est_hours": 10.44,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 22,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 22,
+     "est_hours": 3.89,
+     "worker": 0
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 33,
+     "est_hours": 6.55,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 33,
+     "est_hours": 3.89,
+     "worker": 1
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 44,
+     "est_hours": 6.55,
+     "worker": 2
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 44,
+     "est_hours": 3.89,
+     "worker": 2
+    },
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 55,
+     "est_hours": 6.55,
+     "worker": 3
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 55,
+     "est_hours": 3.89,
+     "worker": 3
+    }
+   ]
+  },
+  {
+   "session": 30,
+   "est_hours": 10.44,
+   "heuristics": false,
+   "runs": [
+    {
+     "nodes": 20,
+     "load": 0.9,
+     "value": "v1",
+     "agent": "random_routing",
+     "seed": 66,
+     "est_hours": 6.55,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "abl3",
+     "seed": 66,
+     "est_hours": 3.89,
+     "worker": 0
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 55,
+     "est_hours": 2.84,
+     "worker": 1
+    },
+    {
+     "nodes": 5,
+     "load": 0.7,
+     "value": "v1",
+     "agent": "flat_unmatched",
+     "seed": 66,
+     "est_hours": 2.84,
+     "worker": 1
+    }
+   ]
+  }
+ ]
+}

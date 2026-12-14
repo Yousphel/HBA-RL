@@ -1,12 +1,13 @@
 """
-run_step2.py - parallel runner for the Step 2 run matrix (config/step2_run_matrix.json).
+run_step2.py - run one planned Kaggle session of the frozen Step 2 run matrix.
 
-    D=400000 CELLS="N20_L0.7_v1 N50_L0.7_v1" SEEDS="7 42 123 456 11" WORKERS=4 python scripts/run_step2.py
+    SESSION=7 GITHUB_TOKEN=... python scripts/run_step2.py
 
-D = training decisions per run (from scripts/time_budget.py, frozen in config/step2_frozen.json).
-CELLS and SEEDS select a part of the matrix, so several Kaggle sessions can share it; empty = all.
-Finished runs are skipped, so a stopped session can be restarted with the same settings.
-Primary arms (HBA-RL, matched Flat PPO, random routing) are queued before the others.
+Reads config/step2_frozen.json (D) and config/step2_sessions.json (which runs belong to which session and
+worker). Each of the 4 workers runs its own queue back to back. Session 1 also evaluates the eight
+heuristics in every cell first. After each finished run its small result files are pushed to the branch
+step2-results (scripts/push_results.py), so nothing depends on the session output surviving.
+A run whose eval_summary.json already exists on step2-results is skipped.
 """
 import concurrent.futures as cf
 import json
@@ -16,39 +17,72 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-M = json.load(open(os.path.join(ROOT, 'config', 'step2_run_matrix.json')))
-D = int(os.environ['D'])
-CELLS = os.environ.get('CELLS', '').split()
-SEEDS = [int(s) for s in os.environ.get('SEEDS', ' '.join(map(str, M['seeds']))).split()]
-WORKERS = int(os.environ.get('WORKERS', os.cpu_count() or 1))
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import push_results  # noqa: E402
+
+FROZEN = json.load(open(os.path.join(ROOT, 'config', 'step2_frozen.json')))
+PLAN = json.load(open(os.path.join(ROOT, 'config', 'step2_sessions.json')))
+SESSION = int(os.environ['SESSION'])
 ENV = dict(os.environ, OMP_NUM_THREADS='1', MKL_NUM_THREADS='1', OPENBLAS_NUM_THREADS='1')
-ORDER = {'hba_rl': 0, 'flat_matched': 1, 'random_routing': 2, 'abl3': 3, 'flat_unmatched': 4}
+T0 = time.time()
 
 
-def cell_name(c):
-    return f"N{c['nodes']}_L{c['load']}_{c['value']}"
+def cell(r):
+    return f"N{r['nodes']}_L{r['load']}_{r['value']}"
 
 
-def job(c, ag, s):
-    cmd = [sys.executable, 'scripts/train_event.py', '--agent', ag, '--nodes', str(c['nodes']), '--load', str(c['load']),
-           '--value', c['value'], '--seed', str(s), '--decisions', str(D)]
+def done_remotely(r):
+    push_results._ensure_clone()
+    push_results._git('pull', '-q', '--rebase', 'origin', 'step2-results', check=False)
+    return os.path.exists(os.path.join(push_results.CLONE, 'results', 'runs_s2', cell(r), r['agent'], f"seed{r['seed']}",
+                                       'eval_summary.json'))
+
+
+def run_one(r):
+    name = f"{cell(r)} {r['agent']} seed {r['seed']}"
+    with push_results.LOCK:
+        skip = done_remotely(r)
+    if skip:
+        return f'skipped (already on step2-results): {name}', 0
+    cmd = [sys.executable, 'scripts/train_event.py', '--agent', r['agent'], '--nodes', str(r['nodes']),
+           '--load', str(r['load']), '--value', r['value'], '--seed', str(r['seed']), '--decisions', str(FROZEN['D'])]
     os.makedirs(os.path.join(ROOT, 'results', 'jobs_s2'), exist_ok=True)
     t0 = time.time()
-    with open(os.path.join(ROOT, 'results', 'jobs_s2', f'{cell_name(c)}_{ag}_seed{s}.txt'), 'a') as log:
+    with open(os.path.join(ROOT, 'results', 'jobs_s2', f"{cell(r)}_{r['agent']}_seed{r['seed']}.txt"), 'a') as log:
         rc = subprocess.run(cmd, cwd=ROOT, env=ENV, stdout=log, stderr=subprocess.STDOUT).returncode
-    return f'[{int(time.time() - t0)} s] {cell_name(c)} {ag} seed {s}' + ('' if rc == 0 else f'  FAILED rc={rc}'), rc
+    if rc == 0:
+        rd = f"results/runs_s2/{cell(r)}/{r['agent']}/seed{r['seed']}"
+        push_results.push([f"results/logs_s2/eval_{cell(r)}_{r['agent']}_seed{r['seed']}.csv",
+                           f'{rd}/run_config.json', f'{rd}/eval_summary.json'], f'Step 2 result: {name}')
+    return f"[{(time.time() - t0) / 3600:.2f} h] {name}" + ('' if rc == 0 else f'  FAILED rc={rc}'), rc
+
+
+def worker(queue):
+    out = []
+    for r in queue:
+        msg, rc = run_one(r)
+        print(f'{(time.time() - T0) / 3600:5.2f} h  {msg}', flush=True)
+        out.append((msg, rc))
+    return out
 
 
 if __name__ == '__main__':
-    cells = [c for c in M['cells'] if not CELLS or cell_name(c) in CELLS]
-    q = sorted([(ORDER[ag], c, ag, s) for c in cells for ag in c['agents'] for s in SEEDS], key=lambda x: x[0])
-    print(f'{len(q)} runs, {WORKERS} workers, D = {D:,}', flush=True)
-    failed, t0 = [], time.time()
-    with cf.ThreadPoolExecutor(WORKERS) as ex:
-        futs = [ex.submit(job, c, ag, s) for _, c, ag, s in q]
-        for i, f in enumerate(cf.as_completed(futs), 1):
-            msg, rc = f.result()
-            print(f'{i}/{len(q)} {msg}  (elapsed {int((time.time() - t0) / 60)} min)', flush=True)
-            if rc:
-                failed.append(msg)
-    print('FAILED:\n  ' + '\n  '.join(failed) if failed else 'All runs finished.')
+    s = next(x for x in PLAN['sessions'] if x['session'] == SESSION)
+    assert PLAN['D'] == FROZEN['D'], 'session plan and frozen D differ'
+    print(f"session {SESSION}: {len(s['runs'])} runs, estimate {s['est_hours']} h, D = {FROZEN['D']:,}", flush=True)
+    if s['heuristics']:
+        for c in json.load(open(os.path.join(ROOT, 'config', 'step2_run_matrix.json')))['cells']:
+            subprocess.run([sys.executable, 'scripts/eval_event_heuristics.py', '--nodes', str(c['nodes']), '--load',
+                            str(c['load']), '--value', c['value']], cwd=ROOT, env=ENV, check=True,
+                           stdout=subprocess.DEVNULL)
+        files = sorted(os.path.relpath(os.path.join(dp, f), ROOT) for dp, _, fs in
+                       os.walk(os.path.join(ROOT, 'results', 'logs_s2')) for f in fs)
+        push_results.push(files, 'Step 2 heuristics, all cells')
+        print(f'{(time.time() - T0) / 3600:5.2f} h  heuristics: {len(files)} files pushed', flush=True)
+    queues = {}
+    for r in s['runs']:
+        queues.setdefault(r['worker'], []).append(r)
+    with cf.ThreadPoolExecutor(len(queues)) as ex:
+        res = [m for q in ex.map(worker, queues.values()) for m in q]
+    failed = [m for m, rc in res if rc]
+    print('FAILED:\n  ' + '\n  '.join(failed) if failed else f'Session {SESSION} finished: all runs done.')

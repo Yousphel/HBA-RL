@@ -1,0 +1,13 @@
+{"agent": "flat_unmatched", "nodes": 5, "decisions": 25136, "seconds": 44.65458393096924, "sec_per_decision": 0.0017765190933708322, "episodes": 136}
+{"agent": "flat_matched", "nodes": 5, "decisions": 25140, "seconds": 49.6467649936676, "sec_per_decision": 0.0019748116544816073, "episodes": 134}
+{"agent": "abl3", "nodes": 5, "decisions": 25047, "seconds": 60.82802867889404, "sec_per_decision": 0.002428555462885537, "episodes": 136}
+{"agent": "hba_rl", "nodes": 5, "decisions": 25104, "seconds": 61.68335747718811, "sec_per_decision": 0.002457112710213038, "episodes": 136}
+{"agent": "random_routing", "nodes": 5, "decisions": 25160, "seconds": 73.94639182090759, "sec_per_decision": 0.0029390457798452937, "episodes": 136}
+{"agent": "hba_rl", "nodes": 20, "decisions": 25089, "seconds": 86.19113969802856, "sec_per_decision": 0.0034354155087101346, "episodes": 34}
+{"agent": "abl3", "nodes": 20, "decisions": 25089, "seconds": 86.24560451507568, "sec_per_decision": 0.003437586373114739, "episodes": 34}
+{"agent": "flat_matched", "nodes": 20, "decisions": 25049, "seconds": 88.35545897483826, "sec_per_decision": 0.003527304841504182, "episodes": 34}
+{"agent": "random_routing", "nodes": 20, "decisions": 25036, "seconds": 101.82396697998047, "sec_per_decision": 0.004067102052243987, "episodes": 34}
+{"agent": "abl3", "nodes": 50, "decisions": 25484, "seconds": 117.57349252700806, "sec_per_decision": 0.004613620017540733, "episodes": 14}
+{"agent": "hba_rl", "nodes": 50, "decisions": 25484, "seconds": 120.58008599281311, "sec_per_decision": 0.0047315996700994, "episodes": 14}
+{"agent": "flat_matched", "nodes": 50, "decisions": 25414, "seconds": 170.93313884735107, "sec_per_decision": 0.006725943922536833, "episodes": 14}
+{"agent": "random_routing", "nodes": 50, "decisions": 25484, "seconds": 65.48894453048706, "sec_per_decision": 0.0025698063306579446, "episodes": 14}

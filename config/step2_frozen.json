@@ -1,0 +1,45 @@
+{
+ "D": 4600000,
+ "D_rule": "Equal training decisions per run at every cluster size (supervisor D7). scripts/time_budget.py gives 6,850,000 for 8 days with 8 parallel jobs (2 Kaggle notebooks x 4). Kaggle stops a session at 12 h and a run cannot resume, so every run must fit one session: the slowest run (6.73 ms per decision, matched Flat PPO at 50 nodes) with a 25% margin and its evaluation must finish within 11 h. That caps D at 4,600,000, which is used for every run.",
+ "D_budget_rule_value": 6850000,
+ "longest_run_hours_estimate": 8.59,
+ "sessions": 30,
+ "runs": 230,
+ "seeds": [
+  7,
+  42,
+  123,
+  456,
+  11,
+  22,
+  33,
+  44,
+  55,
+  66
+ ],
+ "evaluation": "100 test windows (config/step2_settings.json), deterministic actions, same windows for all agents and heuristics",
+ "reading_rules": {
+  "primary_family": "HBA-RL vs matched Flat PPO at 5, 20 and 50 nodes, load 0.7, V1: three Welch tests on seed-mean profit, Holm over the three, plus TOST at +/-2% (supervisor 5.2)",
+  "equivalence": "diff% = (mean HBA-RL - mean matched Flat PPO) / mean matched Flat PPO x 100; equivalent if the 90% CI of diff% lies inside -2 to +2 (TOST, alpha 0.05) (supervisor D1)",
+  "outcome_classes": "checked in order: hierarchy helps (HBA-RL above, Holm p < 0.05, 95% CI above 0); hierarchy worse (matched Flat PPO above, Holm p < 0.05); equivalent (TOST); inconclusive. A significant difference inside +/-2% is flagged, not reclassified (Step 1 rule)",
+  "control_per_cell": "random routing must be worse than both HBA-RL and matched Flat PPO (Holm p < 0.05 over the two) in a cell for that cell to enter any family; otherwise the cell is descriptive and the study does not stop (supervisor D8)",
+  "secondary": "loads 0.5/0.9, values V2/V3, ABL-3, unmatched Flat PPO at 5 nodes, heuristics: Holm within each family; no claim rests on a secondary result alone (supervisor 5.2)",
+  "no_changes": "no setting, seed, arm or D changes after this tag; if compute runs late, report, do not cut seeds or arms (supervisor section 2)"
+ },
+ "sha256": {
+  "config/step2_settings.json": "cc84942724dea9c3a1dcb2560d359af55fb37ede11116bc3a7764e4b868448b3",
+  "config/step2_run_matrix.json": "e03744968099909845f13f1bb330e10cef1231d48a4b5e66c6605fca682ff9d6",
+  "config/step2_sessions.json": "af9805b2daed60355e11968e3e97de95c63bd14656f9c908fc31f554292a72e8",
+  "data/alibaba/workload_config.json": "bdfffa258bed63e2ed16ea8fe384874dcea7122e40ec09af454b30a326910154",
+  "data/v1_value_quantiles.csv": "54e4c853322ee53bd32a362ffeaaa221ceb0266a0f2d7461cf2cfcc357a95d05",
+  "results/timing_s2/timings.json": "83be62c245f100c81cb3f5dac2a472c68a2fde365013773b21906f24c7681b3c",
+  "env/event_scheduler.py": "e6df5a550103dc22087485320cc5d159c0dec197ca91f5079a80f459fcb9688a",
+  "env/alibaba_env.py": "8ab913780920a73961df2322399e9b4a060173244df39f62cd37ba61640489ad",
+  "agents/event_agents.py": "bea5397df31f2eb0ff64389482fcf433ddc04729e7fcce0f147571711b348bbb",
+  "baselines/event_heuristics.py": "17fd069d16e6c5216c4af93a2edee5a1cdabfa44976d7bbf85c8e941624cf9dd",
+  "scripts/train_event.py": "59add52f9f56215191875f5c1f0abfbb049572e6d6ae1e2f588976814ba1d3ce",
+  "scripts/eval_event_heuristics.py": "ae1b1702fb823ff2716c0b329f74299e486ea1c9b151618577fb397f51044eda",
+  "data/make_alibaba_workload.py": "c3b059591d798601591d4b962922b1dffa1b4e39f311bd01eb0b9188ce1ef41e"
+ },
+ "code_commit_before_freeze": "afe3af5ec3bd1352fec923497781d4cb206fbc4d"
+}
