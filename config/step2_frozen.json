@@ -37,9 +37,17 @@
   "env/alibaba_env.py": "8ab913780920a73961df2322399e9b4a060173244df39f62cd37ba61640489ad",
   "agents/event_agents.py": "bea5397df31f2eb0ff64389482fcf433ddc04729e7fcce0f147571711b348bbb",
   "baselines/event_heuristics.py": "17fd069d16e6c5216c4af93a2edee5a1cdabfa44976d7bbf85c8e941624cf9dd",
-  "scripts/train_event.py": "59add52f9f56215191875f5c1f0abfbb049572e6d6ae1e2f588976814ba1d3ce",
+  "scripts/train_event.py": "f33a30794faa804392610ec5d2f0600fc40fa3d6894d59b924f211e5f164c183",
   "scripts/eval_event_heuristics.py": "ae1b1702fb823ff2716c0b329f74299e486ea1c9b151618577fb397f51044eda",
   "data/make_alibaba_workload.py": "c3b059591d798601591d4b962922b1dffa1b4e39f311bd01eb0b9188ce1ef41e"
  },
- "code_commit_before_freeze": "afe3af5ec3bd1352fec923497781d4cb206fbc4d"
+ "code_commit_before_freeze": "afe3af5ec3bd1352fec923497781d4cb206fbc4d",
+ "post_freeze_fixes": [
+  {
+   "date": "2026-12-14",
+   "tag": "step2-frozen-r1",
+   "what": "scripts/train_event.py: the per-episode training log row used the field name 'decisions' twice (the running total and the episode count from episode_metrics), so every full run stopped after its first training episode. The running total is now 'cumulative_decisions'. scripts/run_step2.py: session 1 skips the heuristic evaluation when its 56 files are already on step2-results.",
+   "effect": "none on the experiment: D, seeds, arms, settings, workload, evaluation windows and reading rules are unchanged. No training run had produced a result. The heuristic results (pushed 14 Dec, commit a9f9844) do not use train_event.py and stay valid."
+  }
+ ]
 }

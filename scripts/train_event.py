@@ -128,7 +128,7 @@ def main():
         decisions += env.decisions
         ep += 1
         if not a.timing:
-            rows.append(dict(episode=ep, window=start, decisions=decisions, **episode_metrics(env, rew)))
+            rows.append(dict(episode=ep, window=start, cumulative_decisions=decisions, **episode_metrics(env, rew)))
         if ep % every == 0:
             agent.update()
             if not a.timing and ckpt == 'best_smoothed':

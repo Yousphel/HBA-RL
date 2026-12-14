@@ -70,7 +70,17 @@ if __name__ == '__main__':
     s = next(x for x in PLAN['sessions'] if x['session'] == SESSION)
     assert PLAN['D'] == FROZEN['D'], 'session plan and frozen D differ'
     print(f"session {SESSION}: {len(s['runs'])} runs, estimate {s['est_hours']} h, D = {FROZEN['D']:,}", flush=True)
+    heur_done = False
     if s['heuristics']:
+        with push_results.LOCK:
+            push_results._ensure_clone()
+            push_results._git('pull', '-q', '--rebase', 'origin', 'step2-results', check=False)
+            d = os.path.join(push_results.CLONE, 'results', 'logs_s2')
+            n = len([f for f in os.listdir(d) if f.endswith('_seed0.csv')]) if os.path.isdir(d) else 0
+        heur_done = n >= 56
+        if heur_done:
+            print(f'heuristics already on step2-results ({n} files): skipped', flush=True)
+    if s['heuristics'] and not heur_done:
         for c in json.load(open(os.path.join(ROOT, 'config', 'step2_run_matrix.json')))['cells']:
             subprocess.run([sys.executable, 'scripts/eval_event_heuristics.py', '--nodes', str(c['nodes']), '--load',
                             str(c['load']), '--value', c['value']], cwd=ROOT, env=ENV, check=True,
