@@ -32,8 +32,7 @@ def cell(r):
 
 
 def done_remotely(r):
-    push_results._ensure_clone()
-    push_results._git('pull', '-q', '--rebase', 'origin', 'step2-results', check=False)
+    push_results.sync()
     return os.path.exists(os.path.join(push_results.CLONE, 'results', 'runs_s2', cell(r), r['agent'], f"seed{r['seed']}",
                                        'eval_summary.json'))
 
@@ -73,8 +72,7 @@ if __name__ == '__main__':
     heur_done = False
     if s['heuristics']:
         with push_results.LOCK:
-            push_results._ensure_clone()
-            push_results._git('pull', '-q', '--rebase', 'origin', 'step2-results', check=False)
+            push_results.sync()
             d = os.path.join(push_results.CLONE, 'results', 'logs_s2')
             n = len([f for f in os.listdir(d) if f.endswith('_seed0.csv')]) if os.path.isdir(d) else 0
         heur_done = n >= 56

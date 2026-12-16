@@ -48,6 +48,12 @@
    "tag": "step2-frozen-r1",
    "what": "scripts/train_event.py: the per-episode training log row used the field name 'decisions' twice (the running total and the episode count from episode_metrics), so every full run stopped after its first training episode. The running total is now 'cumulative_decisions'. scripts/run_step2.py: session 1 skips the heuristic evaluation when its 56 files are already on step2-results.",
    "effect": "none on the experiment: D, seeds, arms, settings, workload, evaluation windows and reading rules are unchanged. No training run had produced a result. The heuristic results (pushed 14 Dec, commit a9f9844) do not use train_event.py and stay valid."
+  },
+  {
+   "date": "2026-12-16",
+   "tag": "step2-frozen-r2",
+   "what": "scripts/push_results.py: when the other notebook had pushed first, the merge before pushing needed a git identity that the session notebooks do not set, so some pushes failed (session 3: four finished runs). The helper now sets the identity in its clone and, on each attempt, resets to the remote branch, adds the files and pushes (no merge). scripts/recover_results.py pushes finished runs from a session output.",
+   "effect": "none on the experiment: training, evaluation, D, seeds, arms, settings and reading rules are unchanged. The four session 3 runs finished normally; only their upload is repeated from the session output."
   }
  ]
 }

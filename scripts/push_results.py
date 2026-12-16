@@ -37,24 +37,38 @@ def _ensure_clone():
     if rc:                                         # first push ever: start the branch from the frozen tag
         _git('clone', '-q', '--depth', '1', '-b', 'step2-frozen', URL, CLONE)
         _git('checkout', '-q', '-b', 'step2-results')
+    _git('config', 'user.name', 'Yusif El-Alawa')  # the session notebooks set no git identity
+    _git('config', 'user.email', '100962799+Yousphel@users.noreply.github.com')
 
 
-def push(rel_paths, message):
-    """rel_paths: paths relative to the repository root (results/...)."""
+def sync():
+    """Make the local clone equal to the remote branch (no merge or rebase, so nothing can conflict)."""
+    _ensure_clone()
+    rc, _ = _git('fetch', '-q', '--depth', '1', 'origin', 'step2-results', check=False)
+    if rc == 0:
+        _git('reset', '-q', '--hard', 'FETCH_HEAD')
+
+
+def push(rel_paths, message, src_root=None):
+    """rel_paths: paths relative to the repository root (results/...). src_root: where to copy them from
+    (default: this repository). Each attempt starts from the remote branch, adds the files and pushes."""
+    src_root = src_root or ROOT
     with LOCK:
-        _ensure_clone()
-        for rp in rel_paths:
-            dst = os.path.join(CLONE, rp)
-            os.makedirs(os.path.dirname(dst), exist_ok=True)
-            shutil.copy2(os.path.join(ROOT, rp), dst)
-        _git('add', '-f', *rel_paths)
-        rc, _ = _git('-c', 'user.name=Yusif El-Alawa', '-c', 'user.email=100962799+Yousphel@users.noreply.github.com',
-                     'commit', '-q', '-m', message, check=False)
-        for attempt in range(8):
+        out = ''
+        for attempt in range(10):
+            sync()
+            for rp in rel_paths:
+                dst = os.path.join(CLONE, rp)
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                shutil.copy2(os.path.join(src_root, rp), dst)
+            _git('add', '-f', *rel_paths)
+            rc, st = _git('status', '--porcelain', check=False)
+            if not st.strip():
+                return True                        # identical files are already on the branch
+            _git('commit', '-q', '-m', message)
             rc, out = _git('push', '-q', 'origin', 'HEAD:step2-results', check=False)
             if rc == 0:
                 return True
-            _git('pull', '-q', '--rebase', 'origin', 'step2-results', check=False)
             time.sleep(5 * (attempt + 1))
         print(f'PUSH FAILED (files stay in the session output): {message}\n{out}', flush=True)
         return False
