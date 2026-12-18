@@ -1,0 +1,19 @@
+{
+ "profit_mean": 22473.501001264598,
+ "windows": 100,
+ "decision_time_route": {
+  "n": 9500,
+  "median_ms": 0.8963934997154865,
+  "p95_ms": 1.1854484988361944
+ },
+ "decision_time_pick": {
+  "n": 7292,
+  "median_ms": 0.9058345003722934,
+  "p95_ms": 1.194144450892054
+ },
+ "training_decisions": 4600156,
+ "training_episodes": 24726,
+ "training_minutes": 157.9527269244194,
+ "checkpoint": "final",
+ "best_episode": 24726
+}
