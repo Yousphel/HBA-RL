@@ -1,0 +1,191 @@
+{
+ "agent": "abl3",
+ "nodes": 5,
+ "load": 0.7,
+ "value": "v1",
+ "seed": 44,
+ "decisions": 4600000,
+ "data": "/kaggle/working/HBA-RL/data/alibaba",
+ "settings": {
+  "status": "CONFIRMED",
+  "note": "Settings the trace does not fix. Confirmed by the supervisor (Dr Eric Opoku Osei) on 14 Dec 2026: he replied 'go ahead' to the message listing these eight settings and the 0.5% tolerance, which asked him to reply OK or name changes. Do not change any value after the step2-frozen tag.",
+  "empty_gpu_request_is_zero": {
+   "value": true,
+   "source": "trace README: parameter-server task has plan_gpu = 0; in the CSV the cell is empty"
+  },
+  "job_expiry": {
+   "value": true,
+   "source": "Step 1 FIX5: a queued job whose deadline passes pays its full penalty"
+  },
+  "penalty_ratio": {
+   "value": 0.2,
+   "source": "Step 1 synthetic rule (Criteo used 0.1 to 0.4 from feature I3); the trace has no penalties"
+  },
+  "node_cost_per_hour": {
+   "large": 2.5,
+   "small": 0.75,
+   "large_if_gpus_at_least": 4,
+   "source": "mid-points of the Step 1 ranges U(2, 3) and U(0.5, 1); the trace has no prices"
+  },
+  "priority_heuristic": {
+   "value": "value",
+   "options": [
+    "value",
+    "drop"
+   ],
+   "source": "the trace has no priority field"
+  },
+  "eval_windows": {
+   "value": 100,
+   "rule": "evenly spaced over the test period, all of them if fewer"
+  },
+  "checkpoint": {
+   "value": "final",
+   "options": [
+    "final",
+    "best_smoothed"
+   ],
+   "source": "Step 1 used best_smoothed (10-update moving mean of training profit)"
+  },
+  "macro_loss": {
+   "value": "step1",
+   "options": [
+    "step1",
+    "joint"
+   ],
+   "source": "step1 = strategic heads one loss, routing head its own loss weighted x2 (agents/hrl_agent.py)"
+  },
+  "update_every_episodes": {
+   "value": 10,
+   "source": "Step 1 (TrainingManager update_frequency = 10)"
+  },
+  "queue_slots": {
+   "value": 8,
+   "source": "supervisor's Step 2 guide (K = 8)"
+  },
+  "matched_tolerance_pct": {
+   "value": 0.5,
+   "source": "supervisor guide 4.3 step 7: within the tolerance stated in the paper"
+  },
+  "confirmed": {
+   "by": "Dr Eric Opoku Osei",
+   "date": "2026-12-14",
+   "how": "reply 'go ahead' to the eight-point settings message"
+  }
+ },
+ "allow_unconfirmed": false,
+ "checkpoint": "final",
+ "macro_loss": "step1",
+ "timing": 0,
+ "out": "/kaggle/working/HBA-RL/results",
+ "force": false,
+ "cell": "N5_L0.7_v1",
+ "parameters": 302271,
+ "window_size": 100,
+ "update_every_episodes": 10,
+ "workload_sha256": "ad6b4281f4d929449208733c4f9c00950df4b83da45c7f8ec5432ff27e1ce66c",
+ "eval_windows": [
+  489882,
+  491582,
+  493282,
+  494882,
+  496582,
+  498282,
+  499982,
+  501582,
+  503282,
+  504982,
+  506682,
+  508282,
+  509982,
+  511682,
+  513382,
+  514982,
+  516682,
+  518382,
+  520082,
+  521682,
+  523382,
+  525082,
+  526782,
+  528382,
+  530082,
+  531782,
+  533482,
+  535082,
+  536782,
+  538482,
+  540182,
+  541782,
+  543482,
+  545182,
+  546882,
+  548582,
+  550182,
+  551882,
+  553582,
+  555282,
+  556882,
+  558582,
+  560282,
+  561982,
+  563582,
+  565282,
+  566982,
+  568682,
+  570282,
+  571982,
+  573682,
+  575382,
+  576982,
+  578682,
+  580382,
+  582082,
+  583682,
+  585382,
+  587082,
+  588782,
+  590382,
+  592082,
+  593782,
+  595482,
+  597082,
+  598782,
+  600482,
+  602182,
+  603882,
+  605482,
+  607182,
+  608882,
+  610582,
+  612182,
+  613882,
+  615582,
+  617282,
+  618882,
+  620582,
+  622282,
+  623982,
+  625582,
+  627282,
+  628982,
+  630682,
+  632282,
+  633982,
+  635682,
+  637382,
+  638982,
+  640682,
+  642382,
+  644082,
+  645682,
+  647382,
+  649082,
+  650782,
+  652382,
+  654082,
+  655782
+ ],
+ "torch": "2.5.1+cu124",
+ "numpy": "1.26.4"
+}
