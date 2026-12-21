@@ -1,0 +1,187 @@
+code: ff4c75e (repair-step2)
+results: 6de7a7a 2026-12-21 01:56:46 +0000 Step 2 result: N5_L0.7_v1 abl3 seed 66
+
+$ python scripts/step2_readout.py
+Runs found: 286. Missing: 0. Wrong window count: 0.
+
+== control ==
+  table        cell                           comparison  n_a  n_b      mean_a      mean_b  diff_pct      p  p_holm  ci95_pct_low  ci95_pct_high  tost_ci90_pct_low  tost_ci90_pct_high          outcome
+control  N5_L0.7_v1             Random routing vs HBA-RL   10   10  22856.4785  23561.4886   -2.9922 0.0208  0.0416       -5.4359        -0.5485            -4.9865             -0.9979 control detected
+control  N5_L0.7_v1 Random routing vs Flat PPO (matched)   10   10  22856.4785  22093.2811    3.4544 0.2107  0.2107       -2.3257         9.2345            -1.2372              8.1461     NOT detected
+control N20_L0.7_v1             Random routing vs HBA-RL   10   10  87730.0887  23871.6259  267.5078 0.0000  0.0000      233.2345       301.7811           239.7328            295.2828     NOT detected
+control N20_L0.7_v1 Random routing vs Flat PPO (matched)   10   10  87730.0887  20052.7741  337.4960 0.0000  0.0000      282.5761       392.4160           292.9905            382.0015     NOT detected
+control N50_L0.7_v1             Random routing vs HBA-RL   10   10 221112.6130 -18527.4966 1293.4295 0.0000  0.0000     1231.9915      1354.8675          1243.6249           1343.2341     NOT detected
+control N50_L0.7_v1 Random routing vs Flat PPO (matched)   10   10 221112.6130 -27829.9896  894.5120 0.0000  0.0000      865.0744       923.9496           870.6401            918.3839     NOT detected
+control N20_L0.5_v1             Random routing vs HBA-RL   10   10  90546.9389  46326.0012   95.4560 0.0000  0.0000       81.2933       109.6187            83.9741            106.9378     NOT detected
+control N20_L0.5_v1 Random routing vs Flat PPO (matched)   10   10  90546.9389  31355.9055  188.7716 0.0000  0.0000      159.3288       218.2143           164.9074            212.6357     NOT detected
+control N20_L0.9_v1             Random routing vs HBA-RL   10   10  85552.1278  23976.5055  256.8165 0.0000  0.0000      205.9579       307.6751           215.6017            298.0313     NOT detected
+control N20_L0.9_v1 Random routing vs Flat PPO (matched)   10   10  85552.1278  16845.1349  407.8744 0.0000  0.0000      367.1709       448.5779           374.8853            440.8635     NOT detected
+
+== primary ==
+  table        cell                   comparison  n_a  n_b      mean_a      mean_b  diff_pct      p  p_holm  ci95_pct_low  ci95_pct_high  tost_ci90_pct_low  tost_ci90_pct_high                          outcome
+primary  N5_L0.7_v1 HBA-RL vs Flat PPO (matched)   10   10  23561.4886  22093.2811    6.6455 0.0335     NaN        0.6094        12.6816             1.7038             11.5872 descriptive (control not passed)
+primary N20_L0.7_v1 HBA-RL vs Flat PPO (matched)   10   10  23871.6259  20052.7741   19.0440 0.5374     NaN      -44.8702        82.9582           -33.6323             71.7203 descriptive (control not passed)
+primary N50_L0.7_v1 HBA-RL vs Flat PPO (matched)   10   10 -18527.4966 -27829.9896   33.4261 0.1521     NaN      -13.6564        80.5087            -5.3657             72.2180 descriptive (control not passed)
+
+== load ==
+table        cell                   comparison  n_a  n_b     mean_a     mean_b  diff_pct      p  p_holm  ci95_pct_low  ci95_pct_high  tost_ci90_pct_low  tost_ci90_pct_high                          outcome
+ load N20_L0.5_v1 HBA-RL vs Flat PPO (matched)   10   10 46326.0012 31355.9055   47.7425 0.0085     NaN       13.9605        81.5245            19.9126             75.5724 descriptive (control not passed)
+ load N20_L0.9_v1 HBA-RL vs Flat PPO (matched)   10   10 23976.5055 16845.1349   42.3349 0.2678     NaN      -36.2994       120.9692           -22.2580            106.9278 descriptive (control not passed)
+
+== value ==
+table        cell                   comparison  n_a  n_b     mean_a     mean_b  diff_pct     p  p_holm  ci95_pct_low  ci95_pct_high  tost_ci90_pct_low  tost_ci90_pct_high                          outcome
+value N20_L0.7_v2 HBA-RL vs Flat PPO (matched)   10   10  9961.2985  7252.8395   37.3434 0.000     NaN       25.5564        49.1305            27.6592             47.0276 descriptive (control not passed)
+value N20_L0.7_v3 HBA-RL vs Flat PPO (matched)   10   10 26656.9536 11185.4132  138.3189 0.001     NaN       68.6441       207.9937            81.3695            195.2683 descriptive (control not passed)
+
+== ablation ==
+   table        cell                     comparison  n_a  n_b      mean_a     mean_b  diff_pct      p  p_holm  ci95_pct_low  ci95_pct_high  tost_ci90_pct_low  tost_ci90_pct_high                          outcome
+ablation  N5_L0.7_v1 HBA-RL vs ABL-3 (zero subgoal)   10   10  23561.4886 22922.3806    2.7881 0.1463     NaN       -1.0789         6.6552            -0.3985              5.9748 descriptive (control not passed)
+ablation N20_L0.7_v1 HBA-RL vs ABL-3 (zero subgoal)   10   10  23871.6259 29642.7827  -19.4690 0.3241     NaN      -59.8801        20.9421           -52.8022             13.8642 descriptive (control not passed)
+ablation N50_L0.7_v1 HBA-RL vs ABL-3 (zero subgoal)   10   10 -18527.4966 -8259.1511 -124.3269 0.2465     NaN     -343.1676        94.5138          -304.6534             55.9996 descriptive (control not passed)
+ablation  N5_L0.7_v1             HBA-RL vs Flat PPO   10   10  23561.4886 22190.8910    6.1764 0.0755     NaN       -0.7452        13.0979             0.5211             11.8317 descriptive (control not passed)
+
+== heuristics ==
+     table        cell                           comparison  n_a  n_b      mean_a      mean_b  diff_pct      p  p_holm  ci95_pct_low  ci95_pct_high  tost_ci90_pct_low  tost_ci90_pct_high                          outcome
+heuristics  N5_L0.7_v1                  HBA-RL vs First-Fit   10    1  23561.4886  25255.1601   -6.7062 0.0001     NaN       -8.9254        -4.4871                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1                   HBA-RL vs Best-Fit   10    1  23561.4886  25572.6787   -7.8646 0.0000     NaN      -10.0562        -5.6730                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1             HBA-RL vs Priority-Based   10    1  23561.4886  25585.5222   -7.9109 0.0000     NaN      -10.1013        -5.7204                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1                 HBA-RL vs Cost-Aware   10    1  23561.4886  24868.2920   -5.2549 0.0005     NaN       -7.5085        -3.0012                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1                        HBA-RL vs SJF   10    1  23561.4886  25287.0125   -6.8238 0.0001     NaN       -9.0401        -4.6074                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1                HBA-RL vs Round-Robin   10    1  23561.4886  23260.9754    1.2919 0.2560     NaN       -1.1175         3.7013                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1                        HBA-RL vs EDF   10    1  23561.4886  25327.1625   -6.9715 0.0001     NaN       -9.1843        -4.7586                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1              HBA-RL vs Value-Density   10    1  23561.4886  25607.3981   -7.9895 0.0000     NaN      -10.1781        -5.8009                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1      Flat PPO (matched) vs First-Fit   10    1  22093.2811  25255.1601  -12.5197 0.0003     NaN      -17.5529        -7.4866                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1       Flat PPO (matched) vs Best-Fit   10    1  22093.2811  25572.6787  -13.6059 0.0002     NaN      -18.5766        -8.6353                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1 Flat PPO (matched) vs Priority-Based   10    1  22093.2811  25585.5222  -13.6493 0.0002     NaN      -18.6175        -8.6811                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1     Flat PPO (matched) vs Cost-Aware   10    1  22093.2811  24868.2920  -11.1588 0.0008     NaN      -16.2703        -6.0474                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1            Flat PPO (matched) vs SJF   10    1  22093.2811  25287.0125  -12.6299 0.0003     NaN      -17.6567        -7.6031                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1    Flat PPO (matched) vs Round-Robin   10    1  22093.2811  23260.9754   -5.0200 0.0675     NaN      -10.4846         0.4447                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1            Flat PPO (matched) vs EDF   10    1  22093.2811  25327.1625  -12.7684 0.0003     NaN      -17.7873        -7.7496                NaN                 NaN descriptive (control not passed)
+heuristics  N5_L0.7_v1  Flat PPO (matched) vs Value-Density   10    1  22093.2811  25607.3981  -13.7231 0.0001     NaN      -18.6870        -8.7591                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1                  HBA-RL vs First-Fit   10    1  23871.6259  99499.4182  -76.0083 0.0000     NaN      -84.2295       -67.7870                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1                   HBA-RL vs Best-Fit   10    1  23871.6259 101484.1147  -76.4775 0.0000     NaN      -84.5379       -68.4170                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1             HBA-RL vs Priority-Based   10    1  23871.6259 100105.9200  -76.1536 0.0000     NaN      -84.3251       -67.9822                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1                 HBA-RL vs Cost-Aware   10    1  23871.6259 102621.1211  -76.7381 0.0000     NaN      -84.7093       -68.7669                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1                        HBA-RL vs SJF   10    1  23871.6259  99823.7200  -76.0862 0.0000     NaN      -84.2808       -67.8917                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1                HBA-RL vs Round-Robin   10    1  23871.6259  90395.8323  -73.5921 0.0000     NaN      -82.6413       -64.5429                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1                        HBA-RL vs EDF   10    1  23871.6259  99621.5303  -76.0377 0.0000     NaN      -84.2489       -67.8265                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1              HBA-RL vs Value-Density   10    1  23871.6259 100196.9119  -76.1753 0.0000     NaN      -84.3393       -68.0113                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1      Flat PPO (matched) vs First-Fit   10    1  20052.7741  99499.4182  -79.8463 0.0000     NaN      -90.9136       -68.7791                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1       Flat PPO (matched) vs Best-Fit   10    1  20052.7741 101484.1147  -80.2405 0.0000     NaN      -91.0913       -69.3897                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1 Flat PPO (matched) vs Priority-Based   10    1  20052.7741 100105.9200  -79.9684 0.0000     NaN      -90.9687       -68.9682                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1     Flat PPO (matched) vs Cost-Aware   10    1  20052.7741 102621.1211  -80.4594 0.0000     NaN      -91.1900       -69.7288                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1            Flat PPO (matched) vs SJF   10    1  20052.7741  99823.7200  -79.9118 0.0000     NaN      -90.9431       -68.8805                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1    Flat PPO (matched) vs Round-Robin   10    1  20052.7741  90395.8323  -77.8167 0.0000     NaN      -89.9985       -65.6349                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1            Flat PPO (matched) vs EDF   10    1  20052.7741  99621.5303  -79.8710 0.0000     NaN      -90.9247       -68.8173                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v1  Flat PPO (matched) vs Value-Density   10    1  20052.7741 100196.9119  -79.9866 0.0000     NaN      -90.9769       -68.9964                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1                  HBA-RL vs First-Fit   10    1 -18527.4966 238749.0647 -107.7602 0.0000     NaN     -112.5233      -102.9972                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1                   HBA-RL vs Best-Fit   10    1 -18527.4966 260267.3200 -107.1186 0.0000     NaN     -111.4879      -102.7494                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1             HBA-RL vs Priority-Based   10    1 -18527.4966 239088.2131 -107.7492 0.0000     NaN     -112.5055      -102.9930                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1                 HBA-RL vs Cost-Aware   10    1 -18527.4966 264270.3174 -107.0108 0.0000     NaN     -111.3139      -102.7078                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1                        HBA-RL vs SJF   10    1 -18527.4966 238600.8678 -107.7651 0.0000     NaN     -112.5310      -102.9991                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1                HBA-RL vs Round-Robin   10    1 -18527.4966 229302.8889 -108.0799 0.0000     NaN     -113.0392      -103.1207                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1                        HBA-RL vs EDF   10    1 -18527.4966 238530.5743 -107.7673 0.0000     NaN     -112.5347      -103.0000                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1              HBA-RL vs Value-Density   10    1 -18527.4966 239670.5987 -107.7304 0.0000     NaN     -112.4751      -102.9857                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1      Flat PPO (matched) vs First-Fit   10    1 -27829.9896 238749.0647 -111.6566 0.0000     NaN     -115.0814      -108.2318                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1       Flat PPO (matched) vs Best-Fit   10    1 -27829.9896 260267.3200 -110.6928 0.0000     NaN     -113.8345      -107.5512                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1 Flat PPO (matched) vs Priority-Based   10    1 -27829.9896 239088.2131 -111.6401 0.0000     NaN     -115.0600      -108.2201                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1     Flat PPO (matched) vs Cost-Aware   10    1 -27829.9896 264270.3174 -110.5309 0.0000     NaN     -113.6249      -107.4368                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1            Flat PPO (matched) vs SJF   10    1 -27829.9896 238600.8678 -111.6638 0.0000     NaN     -115.0908      -108.2369                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1    Flat PPO (matched) vs Round-Robin   10    1 -27829.9896 229302.8889 -112.1368 0.0000     NaN     -115.7027      -108.5709                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1            Flat PPO (matched) vs EDF   10    1 -27829.9896 238530.5743 -111.6673 0.0000     NaN     -115.0952      -108.2393                NaN                 NaN descriptive (control not passed)
+heuristics N50_L0.7_v1  Flat PPO (matched) vs Value-Density   10    1 -27829.9896 239670.5987 -111.6118 0.0000     NaN     -115.0234      -108.2001                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1                  HBA-RL vs First-Fit   10    1  46326.0012 101452.9845  -54.3375 0.0000     NaN      -60.7968       -47.8781                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1                   HBA-RL vs Best-Fit   10    1  46326.0012 102820.6003  -54.9448 0.0000     NaN      -61.3183       -48.5714                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1             HBA-RL vs Priority-Based   10    1  46326.0012 101915.8855  -54.5449 0.0000     NaN      -60.9749       -48.1149                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1                 HBA-RL vs Cost-Aware   10    1  46326.0012 103985.2079  -55.4494 0.0000     NaN      -61.7515       -49.1474                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1                        HBA-RL vs SJF   10    1  46326.0012 101579.4343  -54.3943 0.0000     NaN      -60.8456       -47.9430                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1                HBA-RL vs Round-Robin   10    1  46326.0012  93732.6315  -50.5764 0.0000     NaN      -57.5678       -43.5851                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1                        HBA-RL vs EDF   10    1  46326.0012 101622.8606  -54.4138 0.0000     NaN      -60.8623       -47.9653                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1              HBA-RL vs Value-Density   10    1  46326.0012 102001.9165  -54.5832 0.0000     NaN      -61.0078       -48.1586                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1      Flat PPO (matched) vs First-Fit   10    1  31355.9055 101452.9845  -69.0932 0.0000     NaN      -78.1875       -59.9988                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1       Flat PPO (matched) vs Best-Fit   10    1  31355.9055 102820.6003  -69.5043 0.0000     NaN      -78.4777       -60.5308                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1 Flat PPO (matched) vs Priority-Based   10    1  31355.9055 101915.8855  -69.2335 0.0000     NaN      -78.2866       -60.1805                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1     Flat PPO (matched) vs Cost-Aware   10    1  31355.9055 103985.2079  -69.8458 0.0000     NaN      -78.7187       -60.9729                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1            Flat PPO (matched) vs SJF   10    1  31355.9055 101579.4343  -69.1316 0.0000     NaN      -78.2147       -60.0486                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1    Flat PPO (matched) vs Round-Robin   10    1  31355.9055  93732.6315  -66.5475 0.0000     NaN      -76.3909       -56.7041                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1            Flat PPO (matched) vs EDF   10    1  31355.9055 101622.8606  -69.1448 0.0000     NaN      -78.2240       -60.0657                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.5_v1  Flat PPO (matched) vs Value-Density   10    1  31355.9055 102001.9165  -69.2595 0.0000     NaN      -78.3049       -60.2141                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1                  HBA-RL vs First-Fit   10    1  23976.5055  97314.6873  -75.3619 0.0000     NaN      -87.8908       -62.8329                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1                   HBA-RL vs Best-Fit   10    1  23976.5055 100119.6259  -76.0521 0.0000     NaN      -88.2301       -63.8742                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1             HBA-RL vs Priority-Based   10    1  23976.5055  97981.6790  -75.5296 0.0000     NaN      -87.9732       -63.0860                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1                 HBA-RL vs Cost-Aware   10    1  23976.5055 101332.7909  -76.3388 0.0000     NaN      -88.3710       -64.3067                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1                        HBA-RL vs SJF   10    1  23976.5055  97520.4296  -75.4139 0.0000     NaN      -87.9164       -62.9114                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1                HBA-RL vs Round-Robin   10    1  23976.5055  87721.7851  -72.6676 0.0000     NaN      -86.5666       -58.7685                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1                        HBA-RL vs EDF   10    1  23976.5055  97394.0078  -75.3820 0.0000     NaN      -87.9007       -62.8632                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1              HBA-RL vs Value-Density   10    1  23976.5055  98002.8503  -75.5349 0.0000     NaN      -87.9758       -63.0939                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1      Flat PPO (matched) vs First-Fit   10    1  16845.1349  97314.6873  -82.6900 0.0000     NaN      -89.7328       -75.6472                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1       Flat PPO (matched) vs Best-Fit   10    1  16845.1349 100119.6259  -83.1750 0.0000     NaN      -90.0205       -76.3295                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1 Flat PPO (matched) vs Priority-Based   10    1  16845.1349  97981.6790  -82.8079 0.0000     NaN      -89.8027       -75.8130                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1     Flat PPO (matched) vs Cost-Aware   10    1  16845.1349 101332.7909  -83.3764 0.0000     NaN      -90.1399       -76.6129                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1            Flat PPO (matched) vs SJF   10    1  16845.1349  97520.4296  -82.7266 0.0000     NaN      -89.7545       -75.6986                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1    Flat PPO (matched) vs Round-Robin   10    1  16845.1349  87721.7851  -80.7971 0.0000     NaN      -88.6101       -72.9841                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1            Flat PPO (matched) vs EDF   10    1  16845.1349  97394.0078  -82.7041 0.0000     NaN      -89.7412       -75.6671                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.9_v1  Flat PPO (matched) vs Value-Density   10    1  16845.1349  98002.8503  -82.8116 0.0000     NaN      -89.8049       -75.8183                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2                  HBA-RL vs First-Fit   10    1   9961.2985  20223.8802  -50.7449 0.0000     NaN      -54.6254       -46.8643                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2                   HBA-RL vs Best-Fit   10    1   9961.2985  20797.8944  -52.1043 0.0000     NaN      -55.8777       -48.3309                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2             HBA-RL vs Priority-Based   10    1   9961.2985  20037.6119  -50.2870 0.0000     NaN      -54.2036       -46.3704                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2                 HBA-RL vs Cost-Aware   10    1   9961.2985  21130.0538  -52.8572 0.0000     NaN      -56.5713       -49.1431                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2                        HBA-RL vs SJF   10    1   9961.2985  20254.1204  -50.8184 0.0000     NaN      -54.6931       -46.9437                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2                HBA-RL vs Round-Robin   10    1   9961.2985  20434.9006  -51.2535 0.0000     NaN      -55.0940       -47.4130                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2                        HBA-RL vs EDF   10    1   9961.2985  20164.1015  -50.5988 0.0000     NaN      -54.4909       -46.7068                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2              HBA-RL vs Value-Density   10    1   9961.2985  20225.3219  -50.7484 0.0000     NaN      -54.6286       -46.8681                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2      Flat PPO (matched) vs First-Fit   10    1   7252.8395  20223.8802  -64.1373 0.0000     NaN      -66.3500       -61.9245                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2       Flat PPO (matched) vs Best-Fit   10    1   7252.8395  20797.8944  -65.1270 0.0000     NaN      -67.2787       -62.9754                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2 Flat PPO (matched) vs Priority-Based   10    1   7252.8395  20037.6119  -63.8039 0.0000     NaN      -66.0372       -61.5706                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2     Flat PPO (matched) vs Cost-Aware   10    1   7252.8395  21130.0538  -65.6752 0.0000     NaN      -67.7931       -63.5574                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2            Flat PPO (matched) vs SJF   10    1   7252.8395  20254.1204  -64.1908 0.0000     NaN      -66.4002       -61.9814                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2    Flat PPO (matched) vs Round-Robin   10    1   7252.8395  20434.9006  -64.5076 0.0000     NaN      -66.6975       -62.3177                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2            Flat PPO (matched) vs EDF   10    1   7252.8395  20164.1015  -64.0309 0.0000     NaN      -66.2502       -61.8116                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v2  Flat PPO (matched) vs Value-Density   10    1   7252.8395  20225.3219  -64.1398 0.0000     NaN      -66.3524       -61.9272                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3                  HBA-RL vs First-Fit   10    1  26656.9536 100192.0964  -73.3942 0.0000     NaN      -80.8963       -65.8920                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3                   HBA-RL vs Best-Fit   10    1  26656.9536 102497.8033  -73.9927 0.0000     NaN      -81.3260       -66.6593                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3             HBA-RL vs Priority-Based   10    1  26656.9536 100574.7513  -73.4954 0.0000     NaN      -80.9690       -66.0218                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3                 HBA-RL vs Cost-Aware   10    1  26656.9536 103397.1244  -74.2189 0.0000     NaN      -81.4885       -66.9493                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3                        HBA-RL vs SJF   10    1  26656.9536 100358.7629  -73.4383 0.0000     NaN      -80.9280       -65.9487                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3                HBA-RL vs Round-Robin   10    1  26656.9536  91057.5668  -70.7252 0.0000     NaN      -78.9799       -62.4704                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3                        HBA-RL vs EDF   10    1  26656.9536 100050.2281  -73.3564 0.0000     NaN      -80.8692       -65.8437                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3              HBA-RL vs Value-Density   10    1  26656.9536 100578.5002  -73.4964 0.0000     NaN      -80.9697       -66.0231                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3      Flat PPO (matched) vs First-Fit   10    1  11185.4132 100192.0964  -88.8360 0.0000     NaN      -91.7559       -85.9161                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3       Flat PPO (matched) vs Best-Fit   10    1  11185.4132 102497.8033  -89.0872 0.0000     NaN      -91.9414       -86.2329                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3 Flat PPO (matched) vs Priority-Based   10    1  11185.4132 100574.7513  -88.8785 0.0000     NaN      -91.7873       -85.9697                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3     Flat PPO (matched) vs Cost-Aware   10    1  11185.4132 103397.1244  -89.1821 0.0000     NaN      -92.0115       -86.3527                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3            Flat PPO (matched) vs SJF   10    1  11185.4132 100358.7629  -88.8546 0.0000     NaN      -91.7696       -85.9395                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3    Flat PPO (matched) vs Round-Robin   10    1  11185.4132  91057.5668  -87.7161 0.0000     NaN      -90.9289       -84.5033                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3            Flat PPO (matched) vs EDF   10    1  11185.4132 100050.2281  -88.8202 0.0000     NaN      -91.7442       -85.8962                NaN                 NaN descriptive (control not passed)
+heuristics N20_L0.7_v3  Flat PPO (matched) vs Value-Density   10    1  11185.4132 100578.5002  -88.8789 0.0000     NaN      -91.7876       -85.9702                NaN                 NaN descriptive (control not passed)
+
+== overhead (load 0.7, V1) ==
+ nodes                agent  runs  parameters  route_median_ms  route_p95_ms  pick_median_ms  pick_p95_ms  training_hours_median  training_decisions_min
+     5               HBA-RL    10      302271           1.1734        1.7752          0.6550       0.9829                 3.7257                 4600010
+     5   Flat PPO (matched)    10      302238           0.7266        0.8938          0.7320       0.8949                 2.7159                 4600018
+     5             Flat PPO    10      124558           0.7531        0.9601          0.7604       0.9666                 2.2209                 4600013
+     5 ABL-3 (zero subgoal)    10      302271           0.8216        1.2617          0.4847       0.6994                 3.4429                 4600021
+     5       Random routing    10      302271           1.2661        1.5054          0.6629       0.7682                 3.5061                 4600005
+    20               HBA-RL    10     1083861           1.3330        1.5855          0.7468       0.8776                 3.5305                 4600072
+    20   Flat PPO (matched)    10     1084475           0.7161        0.8896          0.7209       0.9145                 2.7995                 4600013
+    20 ABL-3 (zero subgoal)    10     1083861           1.3594        1.5460          0.7688       0.8574                 3.7671                 4600040
+    20       Random routing    10     1083861           1.6401        2.0409          0.8542       1.0701                 3.9248                 4600084
+    50               HBA-RL    10     3511041           1.5432        2.0184          0.8858       1.1681                 4.9798                 4600301
+    50   Flat PPO (matched)    10     3512445           2.8064        4.1652          2.8283       4.1154                 9.5165                 4600246
+    50 ABL-3 (zero subgoal)    10     3511041           1.7128        2.3975          1.0000       1.4810                 5.5612                 4600048
+    50       Random routing    10     3511041           0.9492        1.5540          0.5361       0.8212                 4.4727                 4600010
+
+Cells that passed the control: []
+Cells that did NOT pass (descriptive only): ['N20_L0.5_v1', 'N20_L0.7_v1', 'N20_L0.7_v2', 'N20_L0.7_v3', 'N20_L0.9_v1', 'N50_L0.7_v1', 'N5_L0.7_v1']
+
+PRIMARY, per size: {'N5_L0.7_v1': 'descriptive (control not passed)', 'N20_L0.7_v1': 'descriptive (control not passed)', 'N50_L0.7_v1': 'descriptive (control not passed)'}
+PRIMARY, overall class (guide 5.2): no inference (no size passed the control)
+
+DECISION 1 (19 Dec): V2/V3 cells have no random-routing arm -> descriptive
+DECISION 2 (19 Dec): learned agent vs heuristic = one-sample t-test of 10 seed means vs the heuristic's mean
+DECISION 3 (19 Dec): load family = 0.5, 0.9 at 20 nodes; ABL-3 family = 5/20/50 nodes; unmatched = one test
+
+Written to results/tables_s2
+
+$ python scripts/make_figures_s2.py
+Runs used: 130 profit, 130 timing. Written: Fig1.pdf, Fig2.pdf (+ PNG previews) in results/figures_s2
